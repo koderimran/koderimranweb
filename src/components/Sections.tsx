@@ -9,7 +9,7 @@ import { AmbientGlow } from "@/components/Ambient";
 
 const ICONS = [BarChart3, Megaphone, ShoppingBag, LayoutTemplate];
 
-/** Home-page section header: below 768px the title is full width with the description under it; from 768px up the title takes the left 50% and the description the right 50%. */
+/** Home-page section header: below 1024px the title is full width with the description under it; from 1024px up the title takes the left 50% and the description the right 50%. */
 export function SectionIntro({ eyebrow, title, text, action }: { eyebrow: string; title: ReactNode; text?: string; action?: ReactNode }) {
   return (
     <Reveal className="w-full">
@@ -27,7 +27,7 @@ export function SectionIntro({ eyebrow, title, text, action }: { eyebrow: string
 
 export function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: ReactNode; text?: string }) {
   return (
-    <Reveal className="w-full md:max-w-[50%]">
+    <Reveal className="w-full lg:max-w-[50%]">
       <p className="eyebrow">{eyebrow}</p>
       <h2 className="text-reveal mt-3 text-3xl font-bold md:text-5xl">{title}</h2>
       {text && <p className="mt-4 text-lg text-muted-foreground">{text}</p>}
@@ -388,12 +388,12 @@ export function Reviews() {
     <div>
       <Reveal className="w-full">
         <p className="eyebrow">Testimonials</p>
-        <h3 className="text-reveal mt-5 w-full max-w-full font-display text-3xl md:max-w-[50%] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground md:text-5xl">Why clients <span className="accent-text-soft font-serif font-medium italic">choose</span> to work with me.</h3>
+        <h3 className="text-reveal mt-5 w-full max-w-full font-display text-3xl lg:max-w-[50%] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground md:text-5xl">Why clients <span className="accent-text-soft font-serif font-medium italic">choose</span> to work with me.</h3>
       </Reveal>
       <div className="mt-9 grid items-center gap-9 lg:mt-4 lg:grid-cols-[minmax(17rem,0.78fr)_minmax(0,1.55fr)] lg:gap-14">
-        <div className="max-w-sm">
+        <div className="lg:max-w-sm">
           <h4 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-3xl">Ready to be my next happy client?</h4>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">Let’s talk about your goals and find the right way to move your project forward.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:max-w-xs">Let’s talk about your goals and find the right way to move your project forward.</p>
           <Link to="/contact" className="btn btn-lg btn-signal mt-6">Start a project <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" /></Link>
         </div>
         <div className="testimonial-marquee min-w-0 space-y-4" aria-label="Client testimonials">
