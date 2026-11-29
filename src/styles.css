@@ -1276,6 +1276,12 @@ footer a:hover {
   0%, 14%, 100% { transform: scale(1); }
   5%, 19% { transform: scale(1.25); }
 }
+@media (min-width: 768px) {
+  /* Light theme: the pill sits over the solid dark suit, so it needs a clean, nearly opaque face. */
+  :root:not(.dark) .hero-location {
+    background: color-mix(in oklab, var(--card) 92%, transparent);
+  }
+}
 @media (width < 768px) {
   /* On phones the hero copy is centred, so the badge is centred under it. */
   .hero-location {
@@ -1834,31 +1840,6 @@ button {
     padding-block: 0;
   }
 }
-/* Desktop Light theme uses the same radial mask system and values as Dark theme. */
-@media (min-width: 1024px) {
-  :root:not(.dark) .hero-background-photo {
-    /* Match the dark theme's desktop radial mask; only the theme backdrop color differs. */
-    -webkit-mask-image: radial-gradient(
-      ellipse 55% 78% at 48% 39%,
-      #000 0%,
-      #000 30%,
-      rgb(0 0 0 / 0.88) 43%,
-      rgb(0 0 0 / 0.52) 62%,
-      rgb(0 0 0 / 0.18) 82%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 55% 78% at 48% 39%,
-      #000 0%,
-      #000 30%,
-      rgb(0 0 0 / 0.88) 43%,
-      rgb(0 0 0 / 0.52) 62%,
-      rgb(0 0 0 / 0.18) 82%,
-      transparent 100%
-    );
-  }
-}
-
 /* Home hero, tablet (768-1023px).
    The hero is one composition that scales with the viewport and is exactly the desktop hero at
    1024px (portrait 46% of the width and 53.1% as tall, copy about 480px, title 48px). Nothing jumps
@@ -2008,31 +1989,6 @@ button {
     linear-gradient(115deg, color-mix(in oklab, oklch(0.195 0.018 150) 62%, transparent) 0%, transparent 48%, color-mix(in oklab, oklch(0.19 0.018 205) 60%, transparent) 100%);
 }
 
-
-/* Light theme desktop portrait: one radial mask keeps the face clear,
-   softly blends the perimeter, and retains visible detail in the clothing below. */
-@media (min-width: 1024px) {
-  :root:not(.dark) .hero-background-photo {
-    -webkit-mask-image: radial-gradient(
-      ellipse 55% 78% at 48% 39%,
-      #000 0%,
-      #000 30%,
-      rgb(0 0 0 / 0.88) 43%,
-      rgb(0 0 0 / 0.52) 62%,
-      rgb(0 0 0 / 0.18) 82%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 55% 78% at 48% 39%,
-      #000 0%,
-      #000 30%,
-      rgb(0 0 0 / 0.88) 43%,
-      rgb(0 0 0 / 0.52) 62%,
-      rgb(0 0 0 / 0.18) 82%,
-      transparent 100%
-    );
-  }
-}
 
 /* Dark theme desktop: bias the radial feather slightly left so the right photo edge
    dissolves further into the hero backdrop without changing the face or mobile mask. */
@@ -2443,6 +2399,8 @@ button {
 
 
 /* ===== Hero portrait: one transparent cut-out for both themes =====
+   The mask below is the phone mask (both themes) and the dark theme mask. The light theme on tablet and
+   desktop overrides it with a side-only fade, defined after this block.
    The photo is a head-and-shoulders cut-out with a black suit. A black edge that fades through partial
    opacity reads as grey smoke on a light canvas, so the blend is one smooth round fade that only starts
    below the shoulders: the face, hair and shoulders stay fully clear and the suit dissolves downwards
@@ -2475,6 +2433,40 @@ button {
     rgb(0 0 0 / 0.043) 96.0%,
     transparent 100.0%),
     linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+/* Light theme, tablet and desktop (768px and up): the portrait stands on the hero's bottom edge, so
+   the suit stays fully solid down to that edge and only the two shoulder sides blend into the canvas.
+   Nothing is faded at the bottom or through the middle, so no grey smoke and no rounded vignette. Each
+   side ramps from clear to solid over 15% of the photo width along smoothstep(t)^1.8, which keeps the
+   suit solid close to the edge and dissolves it softly into the surrounding colour. The head sits
+   between roughly 25% and 77% of the box, so face, hair and beard are never touched. Phones keep the
+   radial mask above, because there the photo floats above the copy and has to fade out underneath. */
+@media (min-width: 768px) {
+  :root:not(.dark) {
+    --hero-portrait-mask: linear-gradient(90deg,
+    transparent 0.0%,
+    rgb(0 0 0 / 0.002) 1.5%,
+    rgb(0 0 0 / 0.017) 3.0%,
+    rgb(0 0 0 / 0.063) 4.5%,
+    rgb(0 0 0 / 0.153) 6.0%,
+    rgb(0 0 0 / 0.287) 7.5%,
+    rgb(0 0 0 / 0.458) 9.0%,
+    rgb(0 0 0 / 0.645) 10.5%,
+    rgb(0 0 0 / 0.821) 12.0%,
+    rgb(0 0 0 / 0.950) 13.5%,
+    #000 15.0%,
+    #000 85.0%,
+    rgb(0 0 0 / 0.950) 86.5%,
+    rgb(0 0 0 / 0.821) 88.0%,
+    rgb(0 0 0 / 0.645) 89.5%,
+    rgb(0 0 0 / 0.458) 91.0%,
+    rgb(0 0 0 / 0.287) 92.5%,
+    rgb(0 0 0 / 0.153) 94.0%,
+    rgb(0 0 0 / 0.063) 95.5%,
+    rgb(0 0 0 / 0.017) 97.0%,
+    rgb(0 0 0 / 0.002) 98.5%,
+    transparent 100.0%);
+  }
 }
 :root:not(.dark) .hero-background-photo,
 :root.dark .hero-background-photo {
