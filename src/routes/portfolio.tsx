@@ -47,12 +47,12 @@ function Portfolio() {
 
       <section className="container-page py-20">
         <Reveal className="w-full">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <p className="eyebrow">Project showcase</p>
               <h2 className="text-reveal mt-3 text-3xl font-bold md:text-5xl">Selected projects</h2>
             </div>
-            <p className="text-muted-foreground md:max-w-xl">
+            <p className="text-muted-foreground lg:max-w-xl">
               Different businesses need different digital experiences. These selected builds span e-commerce,
               business websites and agency or corporate platforms.
             </p>

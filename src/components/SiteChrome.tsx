@@ -145,7 +145,7 @@ export function Footer() {
           <p className="font-display text-xl font-bold">
             <span className="inline-flex h-12 items-center"><BrandLogo /></span>
           </p>
-          <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+          <p className="mt-3 text-sm text-muted-foreground lg:max-w-sm">
             {SITE.name} — {SITE.role}. Helping e-commerce brands and service businesses grow with measurable results.
           </p>
         </div>
