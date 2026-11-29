@@ -996,7 +996,7 @@ footer a:hover {
 
 
 /* ===== Responsive refinements ===== */
-@media (max-width: 767px) {
+@media (width < 768px) {
   :root { --page-gutter: clamp(1rem, 4.5vw, 1.25rem); }
 
   html, body { max-width: 100%; overflow-x: clip; }
@@ -1100,19 +1100,19 @@ footer a:hover {
   .hero-background-photo { scroll-behavior: auto; }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .page-hero-content > .page-hero-cta { display: flex; width: 100%; }
 }
 
 /* Inner-page hero title: same responsive sizes as the home hero title. */
 .page-hero-title { font-size: 2.25rem; line-height: 1.05; letter-spacing: 0; }
-@media (max-width: 767px) {
+@media (width < 768px) {
   .page-hero-title { font-size: clamp(1.65rem, 7.1vw, 2.25rem); line-height: 1.08; }
 }
 @media (max-width: 380px) {
   .page-hero-title { font-size: clamp(1.5rem, 7vw, 1.75rem); }
 }
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (width < 1024px) {
   .page-hero-title { font-size: clamp(2.5rem, 4.4vw, 3rem); }
 }
 @media (min-width: 1024px) { .page-hero-title { font-size: 3rem; } }
@@ -1306,7 +1306,7 @@ footer a:hover {
   to { transform: translate3d(-50%, 0, 0); }
 }
 .hero-content { z-index: 2; }
-@media (max-width: 767px) {
+@media (width < 768px) {
   .hero-marquee-stage { z-index: 3; }
   .hero-service-marquee {
     left: var(--page-gutter);
@@ -1723,7 +1723,7 @@ button {
 }
 
 /* Small screens: use the available width instead of fixed desktop gutters. */
-@media (max-width: 767px) {
+@media (width < 768px) {
   :root {
     --page-gutter: clamp(1rem, 4.5vw, 1.25rem);
   }
@@ -1804,7 +1804,7 @@ button {
 
 
 /* Mobile hero portrait: feather every image edge into the hero canvas in both themes. */
-@media (max-width: 767px) {
+@media (width < 768px) {
   :root {
     /* Scale the portrait stage with viewport width so the copy follows it naturally. */
     --hero-mobile-photo-height: 24rem;
@@ -1899,7 +1899,7 @@ button {
    The portrait box is sized by its aspect ratio and sits on the bottom edge, so the ticker (which uses
    the same 46% width and sits 1rem above the bottom) stays inside the portrait's lower fade at every
    width. The hero is as tall as the portrait or the copy, whichever is taller. */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (width < 1024px) {
   .hero-content {
     min-height: clamp(30rem, 53.1vw, 34rem);
     padding-block: clamp(2.75rem, calc(2.75rem + 0.078 * (100vw - 768px)), 4rem);
@@ -1991,7 +1991,7 @@ button {
 
 /* On phones the portrait is cropped differently, so use a broader vertical
    feather while retaining a stronger fade on both horizontal edges. */
-@media (max-width: 767px) {
+@media (width < 768px) {
   :root.dark .hero-background-photo {
     -webkit-mask-image: radial-gradient(ellipse 76% 69% at 50% 34%,
       #000 0%, #000 29%, rgb(0 0 0 / 0.86) 44%, rgb(0 0 0 / 0.48) 65%, rgb(0 0 0 / 0.16) 84%, transparent 100%);
@@ -2095,7 +2095,7 @@ button {
 
 /* Mobile hero: responsive portrait height and seamless image-to-canvas blending
    shared by light and dark themes. */
-@media (max-width: 767px) {
+@media (width < 768px) {
   :root {
     --hero-mobile-photo-height: clamp(22rem, 75vw, 34rem);
   }
@@ -2280,7 +2280,7 @@ button {
    too narrow for two equal halves between 1024px and 1147px ("Discuss your project" + arrow would wrap), so the
    buttons stack there too. */
 .service-cta-row { display: flex; flex-direction: column; gap: 0.75rem; }
-@media (min-width: 640px) and (max-width: 1023px), (min-width: 1148px) {
+@media (min-width: 640px) and (width < 1024px), (min-width: 1148px) {
   .service-cta-row { flex-direction: row; }
 }
 
@@ -2460,7 +2460,7 @@ button {
   18%, 100% { transform: translateX(37%) skewX(-24deg); }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .ambient-glow-a,
   .ambient-glow-b,
   .ambient-grid { animation: none; will-change: auto; }
@@ -2516,7 +2516,7 @@ button {
   mask-image: var(--hero-portrait-mask);
 }
 /* On phones the portrait is a square so the whole bust shows and the fade starts at the shoulders at every width. */
-@media (max-width: 767px) {
+@media (width < 768px) {
   :root { --hero-mobile-photo-height: min(100vw, 34rem); }
   .hero-background-photo,
   :root.dark .hero-background-photo,
@@ -2536,7 +2536,7 @@ button {
   pointer-events: none;
   background: radial-gradient(ellipse 60% 55% at 50% 38%, oklch(0.45 0.09 150 / 0.5), transparent 70%);
 }
-@media (max-width: 767px) {
+@media (width < 768px) {
   :root.dark .hero-photo-stage::before {
     top: 0;
     bottom: auto;
@@ -2548,7 +2548,7 @@ button {
   }
 }
 /* Tablet: the glow follows the portrait box (same width, same aspect ratio, same bottom edge). */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (width < 1024px) {
   :root.dark .hero-photo-stage::before {
     top: auto;
     bottom: 0;
