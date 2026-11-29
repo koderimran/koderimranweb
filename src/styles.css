@@ -1960,7 +1960,10 @@ button {
     font-size: clamp(3rem, 4.34vw, 3.25rem);
   }
 
+  /* No top margin on the first line (same as the tablet rule): the copy box is centred in the hero, so
+     a 20px margin inside it would push the visible text about 20px low. */
   .hero-copy > p:first-child {
+    margin-top: 0;
     font-size: clamp(2.25rem, 3.6vw, 2.75rem);
   }
 
