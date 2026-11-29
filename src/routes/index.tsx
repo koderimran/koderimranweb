@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site";
@@ -8,21 +7,6 @@ import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/SiteChrome";
 import { AmbientGlow, AmbientGrid } from "@/components/Ambient";
 import { Portrait } from "@/components/Portrait";
-import { startTickerWordFade } from "@/lib/ticker-fade";
-
-const HERO_MARQUEE = ["Google Ads", "Web Analytics", "Shopify", "WordPress"];
-
-/** The star between ticker labels. An SVG, not the "✳" character: that character is drawn by whatever
- *  fallback font a device has, and phones often draw it as a coloured emoji of a different size. */
-function TickerDot() {
-  return (
-    <i aria-hidden="true">
-      <svg viewBox="-1.4 -1.4 18.8 18.8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-        <path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" />
-      </svg>
-    </i>
-  );
-}
 
 const TITLE = "Imran | Google Ads, GA4 Tracking, Shopify & WordPress Expert";
 const DESC =
@@ -54,26 +38,6 @@ const STATS = [
 ];
 
 function Index() {
-  const marqueeStage = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // Pause the hero ticker while the hero is scrolled out of view.
-    const el = marqueeStage.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([entry]) => {
-      el.dataset.paused = entry.isIntersecting ? "false" : "true";
-    });
-    io.observe(el);
-    // Words fade as whole words around the face's centre line: 3.85em each side stay fully clear
-    // (about 3rem at the desktop text size), then a word is gone 2.55em further out. Neighbouring
-    // words sit ~6-9rem apart, so one word reads at a time and the next one cross-fades in as it
-    // arrives. The units are em of the ticker text, so phones get a proportionally smaller window.
-    const stopFade = startTickerWordFade(el, 3.85, 2.55);
-    return () => {
-      io.disconnect();
-      stopFade();
-    };
-  }, []);
-
   return (
     <>
       <section className="home-section-divider overflow-x-clip">
@@ -82,20 +46,11 @@ function Index() {
           <div className="hero-photo-stage container-page" aria-hidden="true">
             <Portrait alt="Imran, Google Ads and e-commerce web specialist" className="hero-background-photo" />
           </div>
-          <div ref={marqueeStage} className="container-page hero-marquee-stage" aria-hidden="true">
-            <div className="hero-service-marquee">
-              <div className="hero-service-marquee-track">
-                {/* One span; labels repeat 4x so each half is wider than the ticker and the -50% loop never shows a gap. */}
-                <span>
-                  {[0, 1, 2, 3].flatMap((copy) =>
-                    HERO_MARQUEE.flatMap((label) => [
-                      <b key={`${copy}-${label}`}>{label}</b>,
-                      <TickerDot key={`${copy}-${label}-dot`} />,
-                    ]),
-                  )}
-                </span>
-              </div>
-            </div>
+          <div className="container-page hero-location-stage">
+            <p className="hero-location">
+              <span className="hero-location-dot" aria-hidden="true" />
+              <span className="sr-only">Based in </span>Dhaka
+            </p>
           </div>
           <div className="hero-photo-blend" aria-hidden="true" />
           <div className="container-page hero-content">
