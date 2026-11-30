@@ -1892,6 +1892,49 @@ button {
   }
 }
 
+/* Home hero, compact tablet (768-903px).
+   From 904px up the portrait fills the hero: 30rem tall, head about 33px below the top edge. Below
+   904px the hero used to stay 30rem while the portrait kept shrinking with the width, so the head sank
+   (33px to 99px at 768px) and got 16% smaller, with an empty strip above it. Here the portrait is
+   frozen at its 904px size and position, so the head never moves, and the copy gives way instead:
+   the column narrows (350px at 768px up to the 443px it has at 904px, always clear of the head), the
+   title scales down with the screen (36px up to 44px), the two buttons stack, and the vertical rhythm
+   is tightened so the copy still fits the 30rem hero (taller copy would push the hero past the
+   portrait and bring the empty strip back). */
+@media (min-width: 768px) and (width < 904px) {
+  .hero-content {
+    min-height: 30rem;
+    padding-block: 2.25rem;
+  }
+
+  /* 30rem x 471/544: the exact box the portrait has at 904px. */
+  .hero-background-photo {
+    width: calc(30rem * 471 / 544);
+    height: 30rem;
+  }
+
+  .hero-copy {
+    width: calc(21.875rem + 0.683 * (100vw - 768px));
+    --hero-title-size: calc(2.25rem + 0.0607 * (100vw - 768px));
+  }
+  .hero-copy .hero-title {
+    font-size: var(--hero-title-size);
+    margin-top: 0.875rem;
+  }
+  /* "Hi, I'm" keeps the same ratio to the title as everywhere else (0.77). */
+  .hero-copy > p:first-child { font-size: calc(var(--hero-title-size) * 0.77); }
+  .hero-copy > p:nth-of-type(2) { margin-top: 1rem; }
+
+  /* Buttons stacked, same width (the wider one sets it), left-aligned with the copy. */
+  .hero-copy > div {
+    display: grid;
+    justify-content: start;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .hero-copy > p:last-child { margin-top: 1rem; }
+}
+
 @media (min-width: 1024px) {
   .hero-content {
     min-height: clamp(34rem, calc(8.93vw + 28.29rem), 39rem);
@@ -2506,5 +2549,12 @@ button {
     width: 46%;
     height: auto;
     aspect-ratio: 471 / 544;
+  }
+}
+/* Compact tablet: the portrait box is frozen (see the hero rules above), so the glow is too. */
+@media (min-width: 768px) and (width < 904px) {
+  :root.dark .hero-photo-stage::before {
+    width: calc(30rem * 471 / 544);
+    height: 30rem;
   }
 }
