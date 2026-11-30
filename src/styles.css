@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -7743,5 +7744,68 @@ body.intro-active .site-header { display: none; }
   }
   .intro-page-frame .cinematic-intro-scroll-nav[data-reveal="true"][data-menu-open="false"] {
     transform: translate3d(-50%, 0, 0) !important;
+  }
+}
+
+
+/* Luxury editorial typography system — scoped strictly to the Intro page. */
+.intro-page-frame .cinematic-intro-copy h1,
+.intro-page-frame .cinematic-intro-copy h1 .intro-title-line,
+.intro-page-frame .cinematic-intro-copy h1 .intro-growth-light,
+.intro-page-frame .cinematic-intro-copy h1 .intro-title-line-accent {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -.035em !important;
+  line-height: .88 !important;
+  font-synthesis: none;
+}
+.intro-page-frame .cinematic-intro-copy h1 .intro-title-line-accent {
+  font-style: italic !important;
+  font-weight: 600 !important;
+}
+.intro-page-frame .cinematic-intro-header > .cinematic-intro-brand,
+.intro-page-frame .cinematic-intro-menu-panel-brand {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  letter-spacing: .015em !important;
+  text-transform: none !important;
+  font-synthesis: none;
+}
+.intro-page-frame .cinematic-intro-header > .cinematic-intro-brand span,
+.intro-page-frame .cinematic-intro-menu-panel-brand span {
+  font-family: inherit !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  letter-spacing: .015em !important;
+}
+.intro-page-frame .cinematic-intro-greeting,
+.intro-page-frame .cinematic-intro-scroll-copy,
+.intro-page-frame .cinematic-intro-scroll-copy p,
+.intro-page-frame .cinematic-intro-location,
+.intro-page-frame .cinematic-intro-scroll-nav a,
+.intro-page-frame .cinematic-intro-menu-panel-nav a {
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif !important;
+}
+.intro-page-frame .cinematic-intro-greeting {
+  font-weight: 500 !important;
+  letter-spacing: -.035em !important;
+}
+.intro-page-frame .cinematic-intro-scroll-copy p {
+  font-weight: 450 !important;
+  letter-spacing: -.018em !important;
+}
+.intro-page-frame .cinematic-intro-scroll-nav a,
+.intro-page-frame .cinematic-intro-menu-panel-nav a {
+  font-weight: 600 !important;
+  letter-spacing: -.025em !important;
+}
+@media (max-width: 640px) {
+  .intro-page-frame .cinematic-intro-copy h1,
+  .intro-page-frame .cinematic-intro-copy h1 .intro-title-line,
+  .intro-page-frame .cinematic-intro-copy h1 .intro-growth-light,
+  .intro-page-frame .cinematic-intro-copy h1 .intro-title-line-accent {
+    letter-spacing: -.025em !important;
+    line-height: .9 !important;
   }
 }
