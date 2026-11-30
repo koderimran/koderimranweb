@@ -31,4 +31,12 @@ describe("Owner portrait", () => {
     await waitFor(() => expect(document.documentElement.classList.contains("dark")).toBe(true));
     expect(img.getAttribute("src")).toBe(SITE.portrait);
   });
+
+  it("reserves its real 500x500 size so the box does not jump when the file loads", () => {
+    render(<Portrait alt="Imran" className="" />);
+
+    const img = screen.getByAltText("Imran");
+    expect(img.getAttribute("width")).toBe("500");
+    expect(img.getAttribute("height")).toBe("500");
+  });
 });
