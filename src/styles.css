@@ -331,6 +331,9 @@
   --dur-slow: 480ms;
   --dur-enter: 700ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Slow, soft fade for large images (the hero portrait): opacity only, never movement. */
+  --dur-fade: 1200ms;
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
 }
 @utility rule-t { border-top: var(--rule-width) solid var(--rule); }
 @utility rule-b { border-bottom: var(--rule-width) solid var(--rule); }
@@ -407,15 +410,14 @@
   mask-image: linear-gradient(90deg, transparent, #000 18%, #000 88%, transparent), linear-gradient(180deg, #000 76%, transparent);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
-  /* Enters by sliding in from the right. Movement only: the photo is visible from the first
-     frame (it can be the LCP element) and its pixels are never filtered or altered. */
-  animation: hero-photo-enter var(--dur-enter) var(--ease-out) both;
+  /* Fades in slowly on load. Opacity only: the photo never moves, so a refresh cannot make it
+     shake (the old slide-in from the right did exactly that), and its pixels are never
+     filtered or altered. */
+  animation: hero-photo-fade var(--dur-fade) var(--ease-soft) both;
 }
-/* The individual `translate` property, not `transform`: on phones the photo is centred with
-   transform: translateX(-50%), and the two properties combine instead of overriding. */
-@keyframes hero-photo-enter {
-  from { translate: 1.5rem 0; }
-  to { translate: 0 0; }
+@keyframes hero-photo-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .hero-photo-blend {
   position: absolute;
