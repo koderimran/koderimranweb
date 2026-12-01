@@ -726,10 +726,12 @@
 }
 
 /* Two sizes. Height comes from min-height so every button in a row lines up;
-   the compact size grows to a 44px touch target on touch screens. */
+   the compact size grows to a 44px touch target on touch screens.
+   Side padding: a pill needs more than its end radius (half the height) of air beside the label or the
+   text looks pinched against the curve; 28px on the 48px button is about 0.58 of the height. */
 .btn-lg {
   min-height: 3rem;
-  padding: calc(1px - var(--btn-bw)) calc(1.5rem + 1px - var(--btn-bw));
+  padding: calc(1px - var(--btn-bw)) calc(1.75rem + 1px - var(--btn-bw));
   font-size: 0.9375rem;
   line-height: 1.25rem;
 }
@@ -1856,11 +1858,12 @@ button {
 /* Home hero buttons, 768px and up: one row. (Below 768px, where the photo sits on its own line above the
    copy, the two buttons are stacked instead: see the width < 768px rules.)
    The row is a size container and the buttons size themselves from the room the row has, not from the
-   viewport. With 363px or more (the width of the pair at desktop size) they keep the desktop look: 15px
-   text, 24px side padding. With less (the narrow end of the tablet range, where the copy column is
-   about 350px), the text and the padding shrink smoothly (down to 12px and 8px), so the pair never
-   wraps, clips or overflows; under 17rem the arrows go too. The sizes never grow past the rem sizes of
-   .btn-lg, so a larger root font size cannot push the pair out of the row. */
+   viewport. With 384px or more (the pair at desktop size is 379px) they keep the desktop look: 15px
+   text, 28px side padding, arrows. In the narrow end of the tablet range (the copy column is about 350px)
+   the arrows go first, so the label keeps its full size and the 28px of air beside it; only below 331px
+   (not reached by the tablet layout, but possible with a large root font size) do the text and the padding
+   shrink smoothly (down to 12px and 8px). So the pair never wraps, clips or overflows. The sizes never grow
+   past the rem sizes of .btn-lg, so a larger root font size cannot push the pair out of the row. */
 @media (min-width: 768px) {
   .hero-copy > div {
     container-type: inline-size;
@@ -1871,15 +1874,15 @@ button {
     min-width: 0;
     white-space: nowrap;
     gap: min(0.5rem, 8px);
-    font-size: min(0.9375rem, clamp(12px, calc(3.73cqi + 1.46px), 15px));
-    padding-inline: calc(min(1.5rem, clamp(8px, calc(15cqi - 30.5px), 24px)) + 1px - var(--btn-bw));
+    font-size: min(0.9375rem, clamp(12px, calc(2.479cqi + 6.9px), 15px));
+    padding-inline: calc(min(1.75rem, clamp(8px, calc(16.53cqi - 26.72px), 28px)) + 1px - var(--btn-bw));
   }
   /* The 16px icon at 15px text, scaled with the text. */
   .hero-copy > div > a > svg {
     width: calc(16em / 15);
     height: calc(16em / 15);
   }
-  @container (width < 17rem) {
+  @container (width < 24rem) {
     .hero-copy > div > a > svg { display: none; }
   }
 }
