@@ -1035,11 +1035,24 @@ footer a:hover {
     text-align: center;
   }
   .hero-copy > p:first-child { margin-inline: auto; }
+  /* Phones: the copy is one centred column under the photo and uses the whole width, so every text size
+     follows the viewport on a straight line from 320px to 767px (and is held below 320px), instead of
+     sitting at a fixed size. The sizes are rem + vw, so a larger root font size still scales them.
+       title     23px at 320 -> 52px at 767 (same as on a wide desktop; 28px at 390 as before)
+       "Hi, I'm" 34px at 320 -> 44px at 767 (36px at 390 as before)
+       paragraph 16.5px at 320 -> 21px at 767
+       note      14px -> 16px, button label 15px -> 17px */
+  .hero-copy {
+    --hero-body-fluid: calc(100vw - 320px);
+  }
   .hero-copy .hero-title {
-    font-size: clamp(1.65rem, 7.1vw, 2.25rem);
+    font-size: clamp(1.45rem, calc(1.45rem + 0.0644 * var(--hero-body-fluid)), 3.25rem);
     line-height: 1.08;
     text-wrap: balance;
   }
+  .hero-copy > p:first-child { font-size: clamp(2.15rem, calc(2.15rem + 0.0212 * var(--hero-body-fluid)), 2.75rem); }
+  .hero-copy > p:nth-of-type(2) { font-size: clamp(1.03125rem, calc(1.03125rem + 0.01007 * var(--hero-body-fluid)), 1.3125rem); }
+  .hero-copy > p:last-child { font-size: clamp(0.875rem, calc(0.875rem + 0.0045 * var(--hero-body-fluid)), 1rem); }
   .hero-title-line { white-space: normal; }
   .hero-copy > p:not(:first-child) { margin-inline: auto; }
   /* Phones (photo on its own line above the copy): the two buttons are stacked, one above the other. */
@@ -1095,8 +1108,6 @@ footer a:hover {
 
 @media (max-width: 380px) {
   .hero-content { padding-top: clamp(15.5rem, 68vw, 17rem); }
-  .hero-copy .hero-title { font-size: clamp(1.5rem, 7vw, 1.75rem); }
-  .hero-copy > p:not(:first-child) { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1746,9 +1757,6 @@ button {
   .hero-content {
     padding-inline: var(--page-gutter);
   }
-  .hero-copy .hero-title {
-    font-size: clamp(1.45rem, 7vw, 1.7rem);
-  }
   .hero-copy > div {
     gap: 0.65rem;
   }
@@ -1835,12 +1843,14 @@ button {
     );
   }
 
-  /* Keep both mobile hero CTAs at the same rendered height. */
+  /* Keep both mobile hero CTAs at the same rendered height; their label follows the viewport like the
+     other hero text (15px at 320px up to 17px at 767px). */
   .hero-copy > div > a {
     height: 3.5rem;
     min-height: 3.5rem;
     box-sizing: border-box;
     padding-block: 0;
+    font-size: clamp(0.9375rem, calc(0.9375rem + 0.0045 * var(--hero-body-fluid)), 1.0625rem);
   }
 }
 /* Home hero buttons, 768px and up: one row. (Below 768px, where the photo sits on its own line above the
