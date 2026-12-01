@@ -1042,8 +1042,10 @@ footer a:hover {
   }
   .hero-title-line { white-space: normal; }
   .hero-copy > p:not(:first-child) { margin-inline: auto; }
-  .hero-copy > div { width: 100%; flex-direction: column; }
-  .hero-copy > div > a { width: 100%; }
+  /* One row of two buttons that share the width (see "Home hero buttons" below); capped so a wide phone
+     does not get two huge bars. */
+  .hero-copy > div { width: 100%; max-width: 30rem; margin-inline: auto; }
+  .hero-copy > div > a { flex: 1 1 auto; }
   .hero-specialism {
     right: 50%;
     bottom: 1rem;
@@ -1748,13 +1750,6 @@ button {
   .hero-copy .hero-title {
     font-size: clamp(1.45rem, 7vw, 1.7rem);
   }
-  .hero-copy > div {
-    gap: 0.65rem;
-  }
-  .hero-copy > div > a {
-    justify-content: center;
-    padding-inline: 1.1rem;
-  }
   .home-service-card > .relative.z-10 {
     padding: 1.1rem;
   }
@@ -1842,6 +1837,34 @@ button {
     padding-block: 0;
   }
 }
+/* Home hero buttons: always one row, on every device.
+   The row is a size container and the buttons size themselves from the room the row has, not from the
+   viewport. With 363px or more (the width of the pair at desktop size) they keep the desktop look: 15px
+   text, 24px side padding. With less, the text and the padding shrink smoothly (down to 12px and 8px), so
+   the pair never wraps, clips or overflows, from a 280px phone to a wide desktop; under 17rem the arrows
+   go too. The sizes never grow past the rem sizes of .btn-lg, so a larger root font size cannot push the
+   pair out of the row. Phones let the two buttons share the row (see the max-width: 767px rules). */
+.hero-copy > div {
+  container-type: inline-size;
+  flex-wrap: nowrap;
+  gap: min(0.75rem, 12px);
+}
+.hero-copy > div > a {
+  min-width: 0;
+  white-space: nowrap;
+  gap: min(0.5rem, 8px);
+  font-size: min(0.9375rem, clamp(12px, calc(3.73cqi + 1.46px), 15px));
+  padding-inline: calc(min(1.5rem, clamp(8px, calc(15cqi - 30.5px), 24px)) + 1px - var(--btn-bw));
+}
+/* The 16px icon at 15px text, scaled with the text. */
+.hero-copy > div > a > svg {
+  width: calc(16em / 15);
+  height: calc(16em / 15);
+}
+@container (width < 17rem) {
+  .hero-copy > div > a > svg { display: none; }
+}
+
 /* Home hero, tablet (768-1023px).
    The hero is one composition that scales with the viewport and is exactly the desktop hero at
    1024px (portrait 46% of the width and 53.1% as tall, copy about 480px, title 48px). Nothing jumps
@@ -1898,9 +1921,9 @@ button {
    (33px to 99px at 768px) and got 16% smaller, with an empty strip above it. Here the portrait is
    frozen at its 904px size and position, so the head never moves, and the copy gives way instead:
    the column narrows (350px at 768px up to the 443px it has at 904px, always clear of the head), the
-   title scales down with the screen (36px up to 44px), the two buttons stack, and the vertical rhythm
-   is tightened so the copy still fits the 30rem hero (taller copy would push the hero past the
-   portrait and bring the empty strip back). */
+   title scales down with the screen (36px up to 44px), the two buttons stay on one row (they shrink to
+   fit, see "Home hero buttons"), and the vertical rhythm is tightened so the copy still fits the 30rem
+   hero (taller copy would push the hero past the portrait and bring the empty strip back). */
 @media (min-width: 768px) and (width < 904px) {
   .hero-content {
     min-height: 30rem;
@@ -1925,13 +1948,9 @@ button {
   .hero-copy > p:first-child { font-size: calc(var(--hero-title-size) * 0.77); }
   .hero-copy > p:nth-of-type(2) { margin-top: 1rem; }
 
-  /* Buttons stacked, same width (the wider one sets it), left-aligned with the copy. */
-  .hero-copy > div {
-    display: grid;
-    justify-content: start;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-  }
+  /* The row stops 0.75rem short of the copy column, so at the narrow end the right button does not touch the
+     left shoulder tip (it only matters up to about 800px; wider, the buttons are narrower than the column). */
+  .hero-copy > div { margin-top: 1.25rem; max-width: calc(100% - 0.75rem); }
   .hero-copy > p:last-child { margin-top: 1rem; }
 }
 
