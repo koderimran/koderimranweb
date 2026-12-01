@@ -64,7 +64,7 @@ function Index() {
                 <p className="animate-rise mt-6 max-w-xl text-lg text-muted-foreground" style={{ animationDelay: "180ms" }}>
                   I help e-commerce brands scale with high-converting <strong className="text-foreground">Shopify & WordPress</strong> stores, precision <strong className="text-foreground">GA4 & GTM</strong> tracking, and ROI-focused <strong className="text-foreground">Google Ads</strong> campaigns.
                 </p>
-                <div className="animate-rise mt-8 flex" style={{ animationDelay: "270ms" }}>
+                <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "270ms" }}>
                   <Link to="/contact" className="btn btn-lg btn-signal">Get a free audit <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" /></Link>
                   <Link to="/portfolio" className="btn btn-lg btn-outline">See my work <ArrowRight className="btn-arrow size-4" aria-hidden="true" /></Link>
                 </div>
