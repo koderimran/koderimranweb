@@ -48,10 +48,10 @@ export function HomeServices() {
 
               {/* mt-auto pins the buttons to the bottom of the card; pt-6 keeps the usual gap above them. */}
               <div className="service-cta-row mt-auto pt-6">
-                <Link to={detailHref} className="btn btn-lg btn-ink flex-1">
+                <Link to={detailHref} className="btn btn-lg btn-ink">
                   Explore service <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
                 </Link>
-                <Link to="/contact" className="btn btn-lg btn-outline flex-1">
+                <Link to="/contact" className="btn btn-lg btn-outline">
                   Discuss your project <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
                 </Link>
               </div>
