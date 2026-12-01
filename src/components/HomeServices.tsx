@@ -18,8 +18,8 @@ export function HomeServices() {
         const meta = SERVICE_META[service.slug] ?? SERVICE_META["web-analytics"];
         const detailHref = `/services#service-${service.slug}`;
         return (
-          <Reveal key={service.slug} as="article" delay={index * 85} className={`home-service-card home-service-card--${index + 1} group relative isolate overflow-hidden rounded-[1.75rem] border bg-card`}>
-            <div className="relative z-10 p-6 sm:p-8">
+          <Reveal key={service.slug} as="article" delay={index * 85} className={`home-service-card home-service-card--${index + 1} group relative isolate flex flex-col overflow-hidden rounded-[1.75rem] border bg-card`}>
+            <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-8">
               <div className="flow-root">
                 <span className="home-service-watermark float-right ml-3 select-none text-right text-[3.5rem] font-black leading-[0.85] tracking-[-0.09em] text-foreground/[0.055] sm:text-[5.5rem]" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 <div className="service-chip inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold">
@@ -46,7 +46,8 @@ export function HomeServices() {
               </div>
 
 
-              <div className="service-cta-row mt-6">
+              {/* mt-auto pins the buttons to the bottom of the card; pt-6 keeps the usual gap above them. */}
+              <div className="service-cta-row mt-auto pt-6">
                 <Link to={detailHref} className="btn btn-lg btn-ink flex-1">
                   Explore service <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
                 </Link>
