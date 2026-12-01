@@ -4,10 +4,10 @@ import { SERVICES } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
 
 const SERVICE_META: Record<string, { audience: string }> = {
-  "web-analytics": { audience: "E-commerce teams, lead-generation businesses and marketers who need trustworthy conversion data." },
-  "google-ads": { audience: "Businesses ready to reach high-intent customers, generate qualified leads or grow online sales." },
-  shopify: { audience: "Product brands and retailers launching a Shopify store or improving an existing shopping experience." },
-  "wordpress-woocommerce": { audience: "Small businesses, service providers and online sellers who need a flexible WordPress or WooCommerce website." },
+  "web-analytics-tracking": { audience: "E-commerce teams, lead-generation businesses and marketers who need trustworthy conversion data." },
+  "ads-management-optimization": { audience: "Businesses ready to reach high-intent customers, generate qualified leads or grow online sales." },
+  "shopify-design-tracking-ads": { audience: "Product brands and retailers launching a Shopify store or improving an existing shopping experience." },
+  "wordpress-design-tracking-ads": { audience: "Small businesses, service providers and online sellers who need a flexible WordPress or WooCommerce website." },
 };
 
 
@@ -15,7 +15,7 @@ export function HomeServices() {
   return (
     <div className="mt-8 grid gap-5 lg:grid-cols-2">
       {SERVICES.map((service, index) => {
-        const meta = SERVICE_META[service.slug] ?? SERVICE_META["web-analytics"];
+        const meta = SERVICE_META[service.slug] ?? SERVICE_META["web-analytics-tracking"];
         const detailHref = `/services#service-${service.slug}`;
         return (
           <Reveal key={service.slug} as="article" delay={index * 85} className={`home-service-card home-service-card--${index + 1} group relative isolate overflow-hidden rounded-[1.75rem] border bg-card`}>

@@ -4,8 +4,8 @@ import { PageHero, ServiceGrid, Process, SectionHead } from "@/components/Sectio
 import { CtaBand } from "@/components/SiteChrome";
 import { AmbientGrid } from "@/components/Ambient";
 
-const TITLE = "Services: Conversion Tracking, Google Ads, Shopify & WordPress | Koder Imran";
-const DESC = "Web analytics and conversion tracking, Google Ads management, Shopify store design and growth, and WordPress website design and tracking by Koder Imran.";
+const TITLE = "Services: Advanced Tracking, Paid Ads, Shopify & WordPress | Koder Imran";
+const DESC = "Web analytics and advanced tracking, paid ads management and optimization, Shopify store design, tracking and ads, and WordPress website design, tracking and ads by Koder Imran.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({

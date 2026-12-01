@@ -35,8 +35,8 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    slug: "web-analytics",
-    title: "Web Analytics & Conversion Tracking",
+    slug: "web-analytics-tracking",
+    title: "Web Analytics & Advanced Tracking",
     short: "Reliable GA4, GTM and conversion tracking that turns customer actions into clear, usable data.",
     answer:
       "I build dependable measurement systems with GA4, Google Tag Manager and platform pixels, tracking the customer journey from first visit to lead or purchase. You get cleaner data, clearer attribution and reporting you can use to make better decisions.",
@@ -52,8 +52,8 @@ export const SERVICES: Service[] = [
     tools: ["GA4", "Google Tag Manager", "Google Ads", "Meta CAPI", "Looker Studio"],
   },
   {
-    slug: "google-ads",
-    title: "Google Ads Management & Optimization",
+    slug: "ads-management-optimization",
+    title: "Paid Ads Management & Optimization",
     short: "Strategic Search, Shopping and Performance Max campaigns focused on qualified leads and profitable sales.",
     answer:
       "I plan, launch and continuously optimise Google Ads campaigns around your offer, audience and commercial goals. From account structure and keyword strategy to Shopping feeds, conversion measurement and ongoing optimisation, every decision is guided by performance data.",
@@ -69,8 +69,8 @@ export const SERVICES: Service[] = [
     tools: ["Google Ads", "Merchant Center", "Keyword Planner", "GA4", "Looker Studio"],
   },
   {
-    slug: "shopify",
-    title: "Shopify Store Design, Tracking & Growth",
+    slug: "shopify-design-tracking-ads",
+    title: "Shopify Store Design, Tracking & Ads",
     short: "A polished Shopify storefront supported by accurate tracking and a stronger customer journey.",
     answer:
       "I create and improve Shopify stores with thoughtful storefront design, conversion-focused product and collection pages, useful integrations and reliable analytics. From theme customisation to tracking and performance improvements, the store is built to support sustainable growth.",
@@ -86,8 +86,8 @@ export const SERVICES: Service[] = [
     tools: ["Shopify", "Liquid", "GA4", "Google Tag Manager", "Klaviyo"],
   },
   {
-    slug: "wordpress-woocommerce",
-    title: "WordPress Website Design, Tracking & Growth",
+    slug: "wordpress-design-tracking-ads",
+    title: "WordPress Website Design, Tracking & Ads",
     short: "Professional WordPress websites and WooCommerce stores designed for usability, visibility and measurable results.",
     answer:
       "I design and develop WordPress business websites and WooCommerce stores, then strengthen them with analytics, conversion tracking and practical optimisation. Whether you need a new website, an online store or improvements to an existing build, the focus stays on performance and a smooth user experience.",
