@@ -2,24 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { ID, breadcrumbId, breadcrumbJsonLd, pageHead, webPageJsonLd } from "@/lib/seo";
 import { Reveal } from "@/components/Reveal";
 import { AmbientGlow } from "@/components/Ambient";
 
-const TITLE = "Contact Imran | Free Website, GA4 or Google Ads Audit";
-const DESC = "Book a free call or audit with Imran for Google Ads, GA4 tracking, Shopify or WordPress/WooCommerce projects. Fast replies, worldwide.";
-
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: SITE.url + "/contact" }],
-  }),
+  head: () =>
+    pageHead("/contact", {
+      jsonLd: [
+        webPageJsonLd("/contact", "ContactPage", { mainEntity: { "@id": ID.business }, breadcrumb: { "@id": breadcrumbId("/contact") } }),
+        breadcrumbJsonLd("/contact", "Contact"),
+      ],
+    }),
   component: Contact,
 });
 

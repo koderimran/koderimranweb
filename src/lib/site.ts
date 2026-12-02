@@ -15,6 +15,8 @@ export const SITE = {
   /** One transparent cut-out for both themes; the hero blends it with a mask per theme. */
   portrait,
   portraitUrl: absolute(portrait),
+  /** 1200x630 share card (public/og-image.jpg): the preview image for Google, social apps and AI answers. */
+  ogImage: `${SITE_URL}/og-image.jpg`,
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/koderimran/" },
     { label: "Facebook", href: "https://www.facebook.com/koderimran" },
@@ -193,6 +195,7 @@ export const PROCESS = [
 ];
 
 export const FAQS = [
+  { q: "Who is Koder Imran?", a: "Koder Imran is the brand of Imran, a web developer and digital marketer based in Dhaka, Bangladesh. He helps e-commerce brands and service businesses worldwide with Google Ads, GA4 and Google Tag Manager tracking, and Shopify and WordPress / WooCommerce websites." },
   { q: "What services does Imran offer?", a: "Imran (Koder Imran) offers Google Ads management, GA4 and Google Tag Manager tracking, Shopify store development, and WordPress / WooCommerce website development for small businesses and e-commerce brands worldwide." },
   { q: "Can you set up GA4 e-commerce and conversion tracking?", a: "Yes. I set up GA4 with Google Tag Manager, full e-commerce events from view_item to purchase, Google Ads conversion tracking, enhanced conversions, Meta Pixel with Conversions API and Consent Mode v2." },
   { q: "Should I choose Shopify or WooCommerce?", a: "Shopify suits brands that want a hosted, low-maintenance store that is quick to launch. WooCommerce suits businesses that want full control, lower monthly fees and deep customisation on WordPress. I build on both and recommend based on your budget and goals." },

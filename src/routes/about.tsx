@@ -1,27 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
-import { SectionHead, Faq, faqJsonLd } from "@/components/Sections";
+import { ID, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageHead, webPageJsonLd } from "@/lib/seo";
+import { SectionHead, Faq } from "@/components/Sections";
 import { CtaBand } from "@/components/SiteChrome";
 import { AmbientGlow } from "@/components/Ambient";
 import { Reveal } from "@/components/Reveal";
 import { Portrait } from "@/components/Portrait";
 
-const TITLE = "About Imran | E-commerce Web Developer & Google Ads Specialist";
-const DESC = "Meet Imran (Koder Imran), a Bangladesh-based WordPress, Shopify, Google Ads and GA4 specialist working with clients worldwide.";
-
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: SITE.url + "/about" }],
-    scripts: [faqJsonLd()],
-  }),
+  head: () =>
+    pageHead("/about", {
+      ogType: "profile",
+      jsonLd: [
+        webPageJsonLd("/about", "AboutPage", { mainEntity: { "@id": ID.person }, breadcrumb: { "@id": breadcrumbId("/about") } }),
+        breadcrumbJsonLd("/about", "About"),
+        faqPageJsonLd(),
+      ],
+    }),
   component: About,
 });
 

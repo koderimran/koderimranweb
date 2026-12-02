@@ -1,27 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { SITE, WORKS, DEMO_STATS, SHOW_DEMO_BADGE } from "@/lib/site";
+import { WORKS, DEMO_STATS, SHOW_DEMO_BADGE } from "@/lib/site";
+import { breadcrumbId, breadcrumbJsonLd, pageHead, webPageJsonLd } from "@/lib/seo";
 import { Reveal } from "@/components/Reveal";
 import { Reviews } from "@/components/Sections";
 import { CtaBand } from "@/components/SiteChrome";
 import { AmbientGlow } from "@/components/Ambient";
 
-const TITLE = "Portfolio | Websites, E-commerce & Digital Growth Projects | Koder Imran";
-const DESC = "Explore selected websites and e-commerce projects by Koder Imran, alongside services in conversion tracking, Google Ads, Shopify and WordPress.";
-
-
 export const Route = createFileRoute("/portfolio")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: SITE.url + "/portfolio" }],
-  }),
+  // No ItemList of the works here on purpose: their problem/result lines and numbers are demo data.
+  head: () =>
+    pageHead("/portfolio", {
+      jsonLd: [
+        webPageJsonLd("/portfolio", "CollectionPage", { breadcrumb: { "@id": breadcrumbId("/portfolio") } }),
+        breadcrumbJsonLd("/portfolio", "Portfolio"),
+      ],
+    }),
   component: Portfolio,
 });
 
