@@ -1,4 +1,5 @@
 import { SITE, SERVICES, FAQS } from "@/lib/site";
+import { BUNDLE } from "@/lib/bundle";
 
 /**
  * Everything search engines and answer engines (Google, Bing, ChatGPT, Perplexity, Gemini, Claude) read
@@ -24,6 +25,11 @@ export const PAGE_SEO = {
     description:
       "Four services from one specialist: GA4 and advanced tracking, paid ads management, Shopify store design, and WordPress or WooCommerce websites.",
   },
+  "/ecommerce-service-package": {
+    title: "E-commerce Service Package: Redesign, Tracking & Ads",
+    description:
+      "One package for your online store: Shopify or WordPress website redesign, GA4 tracking implementation and Google Ads management from one specialist.",
+  },
   "/portfolio": {
     title: "Portfolio: E-commerce Websites & Ad Projects | Koder Imran",
     description:
@@ -46,6 +52,7 @@ export const ID = {
   website: `${SITE.url}/#website`,
   person: `${SITE.url}/#person`,
   business: `${SITE.url}/#business`,
+  bundle: `${SITE.url}${BUNDLE.path}#service`,
 } as const;
 
 const serviceId = (slug: string) => `${SITE.url}/services#service-${slug}`;
@@ -138,10 +145,16 @@ export function siteJsonLd() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Services",
-          itemListElement: SERVICES.map((s) => ({
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", "@id": serviceId(s.slug), name: s.title, description: s.answer, url: serviceId(s.slug) },
-          })),
+          itemListElement: [
+            ...SERVICES.map((s) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", "@id": serviceId(s.slug), name: s.title, description: s.answer, url: serviceId(s.slug) },
+            })),
+            {
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", "@id": ID.bundle, name: BUNDLE.name, description: BUNDLE.summary, url: abs(BUNDLE.path) },
+            },
+          ],
         },
       },
     ],
@@ -153,9 +166,9 @@ type Crumb = { name: string; path: PagePath };
 /** @id of a page's breadcrumb trail, so the page can point at it. */
 export const breadcrumbId = (path: PagePath) => `${abs(path)}#breadcrumb`;
 
-/** Home > Page trail (Google shows it in place of the plain URL in results). */
-export function breadcrumbJsonLd(page: Exclude<PagePath, "/">, name: string) {
-  const crumbs: Crumb[] = [{ name: "Home", path: "/" }, { name, path: page }];
+/** Home > (parent >) Page trail (Google shows it in place of the plain URL in results). */
+export function breadcrumbJsonLd(page: Exclude<PagePath, "/">, name: string, parent?: Crumb) {
+  const crumbs: Crumb[] = [{ name: "Home", path: "/" }, ...(parent ? [parent] : []), { name, path: page }];
   return {
     "@context": SCHEMA,
     "@type": "BreadcrumbList",
@@ -181,11 +194,11 @@ export function webPageJsonLd(path: PagePath, type: "WebPage" | "AboutPage" | "C
 }
 
 /** Question and answer pairs, straight from the visible FAQ so the markup always matches the page. */
-export function faqPageJsonLd() {
+export function faqPageJsonLd(items: readonly { q: string; a: string }[] = FAQS) {
   return {
     "@context": SCHEMA,
     "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 }
 
@@ -203,6 +216,26 @@ export function servicesJsonLd() {
       areaServed: "Worldwide",
       provider: { "@type": "ProfessionalService", "@id": ID.business, name: SITE.brand, url: abs("/") },
     })),
+  };
+}
+
+/** The E-commerce Service Package as one Service made of its three parts (no price: it is a scope-based quote). */
+export function bundleJsonLd() {
+  return {
+    "@context": SCHEMA,
+    "@type": "Service",
+    "@id": ID.bundle,
+    url: abs(BUNDLE.path),
+    name: BUNDLE.name,
+    serviceType: "E-commerce website redesign, tracking implementation and ads management",
+    description: BUNDLE.summary,
+    areaServed: "Worldwide",
+    provider: { "@type": "ProfessionalService", "@id": ID.business, name: SITE.brand, url: abs("/") },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${BUNDLE.name}: what is included`,
+      itemListElement: BUNDLE.parts.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.title, description: p.summary } })),
+    },
   };
 }
 

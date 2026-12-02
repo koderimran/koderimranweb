@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ID, PAGE_SEO, abs, faqPageJsonLd, jsonLdScript, pageHead, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
+import { BUNDLE } from "@/lib/bundle";
+import { ID, PAGE_SEO, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, pageHead, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
 import { FAQS, SERVICES } from "@/lib/site";
 
 const ROOT = process.cwd();
@@ -46,23 +47,52 @@ describe("Structured data", () => {
     expect(JSON.parse(script.children).name).toBe("</script><b>x");
   });
 
-  it("describes the website, Imran and the business, with every service as an offer", () => {
+  it("describes the website, Imran and the business, with every service and the package as an offer", () => {
     const graph = siteJsonLd()["@graph"];
     const business = graph.find((n) => n["@id"] === ID.business) as { hasOfferCatalog: { itemListElement: { itemOffered: { name: string } }[] } };
 
     expect(graph.map((n) => n["@type"])).toEqual(["WebSite", "Person", "ProfessionalService"]);
-    expect(business.hasOfferCatalog.itemListElement.map((o) => o.itemOffered.name)).toEqual(SERVICES.map((s) => s.title));
+    expect(business.hasOfferCatalog.itemListElement.map((o) => o.itemOffered.name)).toEqual([...SERVICES.map((s) => s.title), BUNDLE.name]);
     expect(servicesJsonLd()["@graph"].map((s) => s.name)).toEqual(SERVICES.map((s) => s.title));
   });
 
   it("matches the visible FAQ question for question", () => {
     expect(faqPageJsonLd().mainEntity.map((q) => q.name)).toEqual(FAQS.map((f) => f.q));
+    expect(faqPageJsonLd(BUNDLE.faqs).mainEntity.map((q) => q.name)).toEqual(BUNDLE.faqs.map((f) => f.q));
+  });
+
+  it("lists the package under Services in its breadcrumb", () => {
+    const trail = breadcrumbJsonLd(BUNDLE.path, BUNDLE.name, { name: "Services", path: "/services" }).itemListElement;
+
+    expect(trail.map((c) => [c.position, c.name, c.item])).toEqual([
+      [1, "Home", abs("/")],
+      [2, "Services", abs("/services")],
+      [3, BUNDLE.name, abs(BUNDLE.path)],
+    ]);
   });
 
   it("never carries ratings or reviews: the review and work numbers on the site are demo data", () => {
-    const all = JSON.stringify([siteJsonLd(), servicesJsonLd(), faqPageJsonLd()]);
+    const all = JSON.stringify([siteJsonLd(), servicesJsonLd(), bundleJsonLd(), faqPageJsonLd()]);
 
     expect(all).not.toMatch(/aggregateRating|ratingValue|reviewCount|"Review"/);
+  });
+
+  it("never states a price for the package: it is a scope-based quote", () => {
+    expect(JSON.stringify(bundleJsonLd())).not.toMatch(/"price|priceCurrency|lowPrice|highPrice/);
+  });
+});
+
+describe("E-commerce Service Package", () => {
+  it("is a page of its own, at the path its route file is named after", () => {
+    expect(BUNDLE.path in PAGE_SEO).toBe(true);
+    expect(existsSync(join(ROOT, `src/routes${BUNDLE.path}.tsx`))).toBe(true);
+    expect(BUNDLE.name).toBe("E-commerce Service Package");
+  });
+
+  it("bundles website redesign, tracking implementation and ads management", () => {
+    expect(BUNDLE.parts.map((p) => p.key)).toEqual(["redesign", "tracking", "ads"]);
+    for (const part of BUNDLE.parts) expect(part.items.length, part.title).toBeGreaterThanOrEqual(3);
+    expect(bundleJsonLd().hasOfferCatalog.itemListElement.map((o) => o.itemOffered.name)).toEqual(BUNDLE.parts.map((p) => p.title));
   });
 });
 
@@ -89,10 +119,11 @@ describe("Crawler files", () => {
     expect(robots).not.toMatch(/^Disallow: \/\s*$/m);
   });
 
-  it("llms.txt links every service anchor", () => {
+  it("llms.txt links every service anchor and the package page", () => {
     const llms = read("llms.txt");
 
     for (const s of SERVICES) expect(llms).toContain(`/services#service-${s.slug}`);
+    expect(llms).toContain(abs(BUNDLE.path));
   });
 
   it("the share image is a light 1200x630 JPEG", () => {

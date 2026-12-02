@@ -2580,3 +2580,9 @@ button {
     height: 30rem;
   }
 }
+
+/* Bundle package popup (BundleModal.tsx): no entrance or exit animation for visitors who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .bundle-modal,
+  .bundle-modal-overlay { animation: none !important; }
+}

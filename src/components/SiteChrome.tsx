@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE, SERVICES } from "@/lib/site";
+import { BUNDLE } from "@/lib/bundle";
 import { Reveal } from "@/components/Reveal";
 import logo from "@/assets/koder-imran-brush.png.asset.json";
 import darkLogo from "@/assets/koder-imran-neon-brush.png.asset.json";
@@ -155,6 +156,7 @@ export function Footer() {
             {SERVICES.map((service) => (
               <li key={service.slug}><Link to={`/services#service-${service.slug}`}>{service.title}</Link></li>
             ))}
+            <li><Link to={BUNDLE.path}>{BUNDLE.name}</Link></li>
           </ul>
         </div>
         <div className="text-sm md:col-span-6 lg:col-span-3">
