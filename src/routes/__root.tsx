@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "@/components/SiteChrome";
-import { SITE } from "@/lib/site";
+import { jsonLdScript, rootMeta, siteJsonLd } from "@/lib/seo";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 function NotFoundComponent() {
@@ -78,17 +78,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Imran | Google Ads, Analytics & E-commerce Web Specialist" },
-      { name: "description", content: "Google Ads, GA4 tracking, Shopify and WordPress/WooCommerce services by Imran." },
-      { name: "author", content: "Imran" },
-      { property: "og:site_name", content: "Koder Imran" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@koderimran" },
-    ],
+    meta: rootMeta(),
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
@@ -99,26 +89,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       // Scroll-reveal content is only hidden when JS runs; without it everything stays visible.
       { children: "document.documentElement.classList.add('js')" },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          name: "Koder Imran",
-          url: SITE.url,
-          email: SITE.email,
-          telephone: SITE.phone,
-          areaServed: "Worldwide",
-          address: { "@type": "PostalAddress", streetAddress: "Khilkhet", addressLocality: "Dhaka", addressRegion: "Dhaka", addressCountry: "BD" },
-          founder: {
-            "@type": "Person",
-            name: SITE.name,
-            jobTitle: SITE.role,
-            sameAs: SITE.socials.map((s) => s.href),
-            knowsAbout: ["Google Ads", "Google Analytics 4", "Google Tag Manager", "Shopify", "WordPress", "WooCommerce", "Conversion tracking"],
-          },
-        }),
-      },
+      // Site-wide entities (website, Imran, Koder Imran) for search and answer engines.
+      jsonLdScript(siteJsonLd()),
     ],
   }),
   shellComponent: RootShell,

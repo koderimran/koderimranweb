@@ -1,32 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { SITE } from "@/lib/site";
-import { SectionHead, SectionIntro, WorkGrid, Reviews, Process, Faq, faqJsonLd } from "@/components/Sections";
+import { ID, faqPageJsonLd, pageHead, webPageJsonLd } from "@/lib/seo";
+import { SectionHead, SectionIntro, WorkGrid, Reviews, Process, Faq } from "@/components/Sections";
 import { HomeServices } from "@/components/HomeServices";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/SiteChrome";
 import { AmbientGlow, AmbientGrid } from "@/components/Ambient";
 import { Portrait } from "@/components/Portrait";
 
-const TITLE = "Imran | Google Ads, GA4 Tracking, Shopify & WordPress Expert";
-const DESC =
-  "Imran (Koder Imran) helps e-commerce brands grow with Google Ads management, GA4 & GTM tracking, Shopify stores and WordPress/WooCommerce websites.";
-
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: SITE.portraitUrl },
-      { name: "twitter:image", content: SITE.portraitUrl },
-    ],
-    links: [{ rel: "canonical", href: SITE.url + "/" }],
-    scripts: [faqJsonLd()],
-  }),
+  head: () =>
+    pageHead("/", {
+      jsonLd: [webPageJsonLd("/", "WebPage", { about: { "@id": ID.business }, mainEntity: { "@id": ID.business } }), faqPageJsonLd()],
+    }),
   component: Index,
 });
 
