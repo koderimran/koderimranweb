@@ -39,4 +39,14 @@ describe("Owner portrait", () => {
     expect(img.getAttribute("width")).toBe("500");
     expect(img.getAttribute("height")).toBe("500");
   });
+
+  it("loads with high priority at the top of a page, and lazily when a page shows it further down", () => {
+    const { rerender } = render(<Portrait alt="Imran" className="" />);
+    expect(screen.getByAltText("Imran").getAttribute("fetchpriority")).toBe("high");
+    expect(screen.getByAltText("Imran").getAttribute("loading")).toBeNull();
+
+    rerender(<Portrait alt="Imran" className="" priority={false} />);
+    expect(screen.getByAltText("Imran").getAttribute("loading")).toBe("lazy");
+    expect(screen.getByAltText("Imran").getAttribute("fetchpriority")).toBeNull();
+  });
 });

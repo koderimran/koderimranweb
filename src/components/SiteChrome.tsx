@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE, SERVICES } from "@/lib/site";
+import { BUNDLE } from "@/lib/bundle";
 import { Reveal } from "@/components/Reveal";
 import logo from "@/assets/koder-imran-brush.png.asset.json";
 import darkLogo from "@/assets/koder-imran-neon-brush.png.asset.json";
@@ -110,7 +111,19 @@ export function Header() {
   );
 }
 
-export function CtaBand() {
+/**
+ * The closing call-to-action band. The wording can be changed per page; the defaults are the site-wide text.
+ * `lead` is the first line of the heading, `accent` the second (in lime), `button` the label.
+ */
+export function CtaBand({
+  lead = "Power Your Business Growth with",
+  accent = "Websites, Ads & Analytics",
+  button = "Get a free audit",
+}: {
+  lead?: string;
+  accent?: string;
+  button?: string;
+} = {}) {
   return (
     <section className="container-page pt-12 pb-20">
       <Reveal className="relative overflow-hidden rounded-3xl border border-[oklch(0.34_0.025_155/0.45)] bg-[oklch(0.235_0.035_155)] px-5 py-9 sm:px-8 sm:py-12 text-[oklch(0.96_0.008_95)] shadow-[0_24px_60px_-38px_oklch(0.18_0.025_155/0.55)] backdrop-blur-sm md:px-14 md:py-14">
@@ -119,8 +132,8 @@ export function CtaBand() {
         <div className="relative z-10 grid min-w-0 items-center gap-6 sm:gap-8 md:grid-cols-[1.5fr_1fr]">
           <div>
             <h2 className="text-reveal w-full text-3xl font-bold md:text-5xl">
-              <span className="block">Power Your Business Growth with</span>
-              <span className="text-[oklch(90%_0.17_128)]">Websites, Ads &amp; Analytics</span>
+              <span className="block">{lead}</span>
+              <span className="text-[oklch(90%_0.17_128)]">{accent}</span>
             </h2>
             <p className="text-reveal mt-4 text-[oklch(0.82_0.012_150)] md:max-w-xl">
               <strong className="font-bold text-[oklch(0.98_0.006_95)]">Free 30-Minute Audit</strong> of your website, tracking or Google Ads account — with clear recommendations to help you move forward.
@@ -128,7 +141,7 @@ export function CtaBand() {
           </div>
           <div className="flex flex-col gap-3 md:items-end">
             <Link to="/contact" className="btn btn-lg btn-signal cta-band-button text-center">
-              Get a free audit <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
+              {button} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -155,6 +168,7 @@ export function Footer() {
             {SERVICES.map((service) => (
               <li key={service.slug}><Link to={`/services#service-${service.slug}`}>{service.title}</Link></li>
             ))}
+            <li><Link to={BUNDLE.path}>{BUNDLE.name}</Link></li>
           </ul>
         </div>
         <div className="text-sm md:col-span-6 lg:col-span-3">

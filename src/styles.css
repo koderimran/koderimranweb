@@ -2580,3 +2580,14 @@ button {
     height: 30rem;
   }
 }
+
+/* E-commerce Service Package page: the floating cards of the hero illustration drift gently up and down. */
+@keyframes bundle-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+.bundle-float { animation: bundle-float 5.5s ease-in-out infinite alternate; }
+.bundle-float--late { animation-delay: -2.7s; }
+@media (prefers-reduced-motion: reduce) {
+  .bundle-float { animation: none; }
+}

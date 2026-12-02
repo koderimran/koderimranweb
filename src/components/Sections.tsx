@@ -473,10 +473,11 @@ export function Process() {
   );
 }
 
-export function Faq() {
+/** The visible FAQ. Home and About use the shared FAQS; a page with its own questions passes `items`. */
+export function Faq({ items = FAQS }: { items?: readonly { q: string; a: string }[] }) {
   return (
     <Reveal className="faq-numbered mt-10">
-      {FAQS.map((f, index) => (
+      {items.map((f, index) => (
         <details key={f.q} className="faq-numbered-item group">
           <summary>
             <span className="faq-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -490,7 +491,7 @@ export function Faq() {
   );
 }
 
-export function PageHero({ eyebrow, title, text, cta = "Book a free call", compact = false }: { eyebrow: string; title: string; text: string; cta?: string; compact?: boolean }) {
+export function PageHero({ eyebrow, title, text, cta = "Book a free call", compact = false, extraAction }: { eyebrow: string; title: string; text: string; cta?: string; compact?: boolean; extraAction?: ReactNode }) {
   return (
     <section className="bg-grid rule-b ambient-host">
       <AmbientGlow />
@@ -498,9 +499,20 @@ export function PageHero({ eyebrow, title, text, cta = "Book a free call", compa
         <p className="eyebrow animate-rise">{eyebrow}</p>
         <h1 className="page-hero-title title-settle mt-3 max-w-4xl font-bold">{title}</h1>
         <p className="animate-rise mt-4 text-lg text-muted-foreground md:max-w-2xl" style={{ animationDelay: "180ms" }}>{text}</p>
-        <Link to="/contact" className="page-hero-cta btn btn-lg btn-ink animate-rise mt-6" style={{ animationDelay: "270ms" }}>
-          {cta} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
-        </Link>
+        {extraAction ? (
+          // Two buttons: the extra action is the one primary button, the contact button is the secondary (outline) one.
+          // Stacked and full width on phones (767px and below), one row from 768px up.
+          <div className="page-hero-actions animate-rise mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center" style={{ animationDelay: "270ms" }}>
+            {extraAction}
+            <Link to="/contact" className="page-hero-cta btn btn-lg btn-outline w-full md:w-auto">
+              {cta} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        ) : (
+          <Link to="/contact" className="page-hero-cta btn btn-lg btn-ink animate-rise mt-6" style={{ animationDelay: "270ms" }}>
+            {cta} <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   );
