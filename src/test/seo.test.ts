@@ -94,6 +94,36 @@ describe("E-commerce Service Package", () => {
     for (const part of BUNDLE.parts) expect(part.items.length, part.title).toBeGreaterThanOrEqual(3);
     expect(bundleJsonLd().hasOfferCatalog.itemListElement.map((o) => o.itemOffered.name)).toEqual(BUNDLE.parts.map((p) => p.title));
   });
+
+  it("is a landing page with enough to read: problems, offer, comparison, audiences, process and FAQ", () => {
+    expect(BUNDLE.problems.length).toBe(3);
+    expect(BUNDLE.reasons.length).toBe(3);
+    expect(BUNDLE.audiences.length).toBe(3);
+    expect(BUNDLE.process.length).toBe(4);
+    expect(BUNDLE.offer.points.length).toBeGreaterThanOrEqual(3);
+    expect(BUNDLE.comparison.rows.length).toBeGreaterThanOrEqual(4);
+    expect(BUNDLE.faqs.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("makes no price or discount claim: the only offer is the free audit and a scope-based quote", () => {
+    // A real discount belongs in BUNDLE only once the owner has given its exact terms.
+    expect(JSON.stringify(BUNDLE)).not.toMatch(/[$€£৳]|\d\s?%|discount|\bsave\b|\bcheap|coupon|limited time/i);
+    expect(`${BUNDLE.offer.title} ${BUNDLE.offer.titleAccent}`).toBe("Start with a free 30-minute audit");
+  });
+
+  it("is reached through a link on the Services page, not a popup", () => {
+    const services = readFileSync(join(ROOT, "src/routes/services.tsx"), "utf8");
+
+    expect(services).toContain("to={BUNDLE.path}");
+    expect(services).not.toMatch(/Dialog|Modal/);
+    expect(existsSync(join(ROOT, "src/components/BundleModal.tsx"))).toBe(false);
+  });
+
+  it("has exactly one h1", () => {
+    const route = readFileSync(join(ROOT, `src/routes${BUNDLE.path}.tsx`), "utf8");
+
+    expect(route.match(/<h1[\s>]/g)?.length).toBe(1);
+  });
 });
 
 describe("Crawler files", () => {

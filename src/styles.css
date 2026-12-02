@@ -2581,8 +2581,13 @@ button {
   }
 }
 
-/* Bundle package popup (BundleModal.tsx): no entrance or exit animation for visitors who ask for reduced motion. */
+/* E-commerce Service Package page: the floating cards of the hero illustration drift gently up and down. */
+@keyframes bundle-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+.bundle-float { animation: bundle-float 5.5s ease-in-out infinite alternate; }
+.bundle-float--late { animation-delay: -2.7s; }
 @media (prefers-reduced-motion: reduce) {
-  .bundle-modal,
-  .bundle-modal-overlay { animation: none !important; }
+  .bundle-float { animation: none; }
 }
