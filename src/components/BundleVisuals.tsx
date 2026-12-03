@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { BarChart3, CalendarCheck, Check, Clock, LayoutTemplate, Megaphone, ShoppingBag, Smartphone, Wallet } from "lucide-react";
 
 /**
- * Illustrations for the E-commerce Service Package page. They are drawn in markup (no image files), from the
+ * Illustrations for the E-commerce Service Package page (the Shopify, tracking and ads ones are also used by the
+ * service pages, and WebsiteVisual is made for the WordPress service page). They are drawn in markup (no image files), from the
  * site's own colour tokens, so they follow the light and dark theme and weigh nothing.
  *
  * They are wireframes on purpose: grey bars stand in for text and there are no numbers, charts with values or
@@ -241,6 +242,51 @@ export function AdsVisual() {
             <Tick />
             Merchant Center feed
           </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+/** WordPress service page: a business website made of layout blocks, with the checks that matter. */
+export function WebsiteVisual() {
+  return (
+    <Panel className="p-4 sm:p-6">
+      <div aria-hidden="true">
+        <BrowserFrame>
+          <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
+            <Bar className="h-2.5 w-14" />
+            <span className="hidden flex-1 items-center justify-center gap-3 sm:flex">
+              <Bar className="w-8" />
+              <Bar className="w-8" />
+              <Bar className="w-8" />
+            </span>
+            <span className="h-5 w-14 rounded-full bg-signal" />
+          </div>
+          <div className="grid grid-cols-[1.1fr_0.9fr] items-center gap-4 p-4 sm:p-5">
+            <div>
+              <Bar className="h-3 w-4/5" />
+              <Bar className="mt-2.5 w-full" />
+              <Bar className="mt-1.5 w-2/3" />
+              <span className="mt-4 inline-block h-7 w-24 rounded-full bg-signal" />
+            </div>
+            <div className="aspect-[5/4] rounded-xl bg-gradient-to-br from-accent to-secondary" />
+          </div>
+          <div className="grid grid-cols-3 gap-3 border-t p-4 sm:p-5">
+            {[0, 1, 2].map((block) => (
+              <div key={block} className="rounded-xl border bg-background p-2.5">
+                <span className="block size-6 rounded-lg bg-accent" />
+                <Bar className="mt-2.5 w-4/5" />
+                <Bar className="mt-1.5 w-3/5" />
+              </div>
+            ))}
+          </div>
+        </BrowserFrame>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
+          <Tag><Smartphone className="size-3" /> Responsive</Tag>
+          <Tag><Check className="size-3" /> Forms tracked</Tag>
+          <Tag><ShoppingBag className="size-3" /> WooCommerce</Tag>
         </div>
       </div>
     </Panel>

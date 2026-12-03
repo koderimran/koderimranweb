@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BUNDLE } from "@/lib/bundle";
-import { ID, PAGE_SEO, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, pageHead, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
+import { ID, PAGE_SEO, abs, breadcrumbJsonLd, bundleJsonLd, faqPageJsonLd, jsonLdScript, pageHead, serviceId, serviceJsonLd, servicePath, servicesJsonLd, siteJsonLd, type PagePath } from "@/lib/seo";
+import { SERVICE_PAGES } from "@/lib/service-pages";
 import { FAQS, SERVICES } from "@/lib/site";
 
 const ROOT = process.cwd();
@@ -72,7 +73,7 @@ describe("Structured data", () => {
   });
 
   it("never carries ratings or reviews: the review and work numbers on the site are demo data", () => {
-    const all = JSON.stringify([siteJsonLd(), servicesJsonLd(), bundleJsonLd(), faqPageJsonLd()]);
+    const all = JSON.stringify([siteJsonLd(), servicesJsonLd(), bundleJsonLd(), faqPageJsonLd(), ...SERVICES.map(serviceJsonLd)]);
 
     expect(all).not.toMatch(/aggregateRating|ratingValue|reviewCount|"Review"/);
   });
@@ -126,6 +127,73 @@ describe("E-commerce Service Package", () => {
   });
 });
 
+describe("Service pages", () => {
+  const pages = SERVICES.map((s) => ({ service: s, page: SERVICE_PAGES[s.slug], path: servicePath(s.slug) }));
+
+  it("has one page per service, at /services/<slug>, with its own title and description", () => {
+    expect(servicePath("web-analytics-tracking")).toBe("/services/web-analytics-tracking");
+    for (const { service, page, path } of pages) {
+      expect(path in PAGE_SEO, `${service.slug} in PAGE_SEO`).toBe(true);
+      expect(page, `${service.slug} copy`).toBeDefined();
+    }
+    // Every PAGE_SEO key under /services/ belongs to a service, so no page is left without copy.
+    const servicePaths = paths.filter((p) => p.startsWith("/services/"));
+    expect([...servicePaths].sort()).toEqual(pages.map((p) => p.path).sort());
+  });
+
+  it("has a route file that reads the slug, and a 404 for any other slug", () => {
+    const file = join(ROOT, "src/routes/services_.$slug.tsx");
+
+    expect(existsSync(file)).toBe(true);
+    const route = readFileSync(file, "utf8");
+    expect(route).toContain("notFound()");
+    expect(route).toContain("serviceJsonLd(service)");
+    expect(route.match(/<h1[\s>]/g)?.length).toBe(1);
+  });
+
+  it("is written out enough to rank and to be quoted: problems, audiences, reasons and 6 questions", () => {
+    for (const { service, page } of pages) {
+      expect(page?.problems.length, `${service.slug} problems`).toBe(3);
+      expect(page?.audiences.length, `${service.slug} audiences`).toBe(3);
+      expect(page?.reasons.length, `${service.slug} reasons`).toBe(3);
+      expect(page?.highlights.length, `${service.slug} highlights`).toBe(4);
+      expect(page?.faqs.length, `${service.slug} faqs`).toBeGreaterThanOrEqual(6);
+      expect(new Set(page?.faqs.map((f) => f.q)).size, `${service.slug} unique questions`).toBe(page?.faqs.length);
+    }
+  });
+
+  it("states no price, discount, result or number: every service is a scope-based quote", () => {
+    expect(JSON.stringify(SERVICE_PAGES)).not.toMatch(/[$€£৳]|\d\s?%|discount|\bsave\b|\bcheap|coupon|limited time|guarantee/i);
+    expect(JSON.stringify(SERVICES.map(serviceJsonLd))).not.toMatch(/"price|priceCurrency|lowPrice|highPrice/);
+  });
+
+  it("marks the service up with the same @id on its page, the Services page and the offer catalog", () => {
+    for (const { service } of pages) {
+      const node = serviceJsonLd(service);
+
+      expect(node["@id"]).toBe(serviceId(service.slug));
+      expect(node.url).toBe(abs(servicePath(service.slug)));
+      expect(node.hasOfferCatalog.itemListElement.map((o) => o.itemOffered.name)).toEqual(service.deliverables);
+      expect(servicesJsonLd()["@graph"].some((s) => s["@id"] === node["@id"])).toBe(true);
+    }
+    for (const { service } of pages) expect(JSON.stringify(siteJsonLd())).toContain(`"@id":"${serviceId(service.slug)}"`);
+  });
+
+  it("builds each FAQ markup from the visible questions", () => {
+    for (const { page } of pages) expect(faqPageJsonLd(page?.faqs).mainEntity.map((q) => q.name)).toEqual(page?.faqs.map((f) => f.q));
+  });
+
+  it("is linked from the home cards, the footer and the Services page, and the menu keeps /services", () => {
+    const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
+
+    expect(read("src/components/HomeServices.tsx")).toContain('to="/services/$slug"');
+    expect(read("src/components/SiteChrome.tsx")).toContain('to="/services/$slug"');
+    expect(read("src/components/Sections.tsx")).toContain('to="/services/$slug"');
+    expect(read("src/components/SiteChrome.tsx")).toContain('{ to: "/services", label: "Services" }');
+    expect(read("src/components/HomeServices.tsx")).not.toContain("/services#service-");
+  });
+});
+
 describe("Crawler files", () => {
   const read = (file: string) => readFileSync(join(ROOT, "public", file), "utf8");
 
@@ -135,9 +203,14 @@ describe("Crawler files", () => {
     expect(listed).toEqual(paths.map(abs));
 
     // A new file in src/routes needs an entry in PAGE_SEO (and so in the sitemap).
+    // `services_.$slug.tsx` is the page of every service: one path per entry of SERVICES.
     const routes = readdirSync(join(ROOT, "src/routes"))
       .filter((f) => f.endsWith(".tsx") && !f.startsWith("__"))
-      .map((f) => (f === "index.tsx" ? "/" : `/${f.replace(/\.tsx$/, "")}`));
+      .flatMap((f) => {
+        if (f === "index.tsx") return ["/"];
+        if (f === "services_.$slug.tsx") return SERVICES.map((s) => servicePath(s.slug));
+        return [`/${f.replace(/\.tsx$/, "")}`];
+      });
     expect([...routes].sort()).toEqual([...paths].sort());
   });
 
@@ -149,10 +222,10 @@ describe("Crawler files", () => {
     expect(robots).not.toMatch(/^Disallow: \/\s*$/m);
   });
 
-  it("llms.txt links every service anchor and the package page", () => {
+  it("llms.txt links every service page and the package page", () => {
     const llms = read("llms.txt");
 
-    for (const s of SERVICES) expect(llms).toContain(`/services#service-${s.slug}`);
+    for (const s of SERVICES) expect(llms).toContain(`](${abs(servicePath(s.slug))})`);
     expect(llms).toContain(abs(BUNDLE.path));
   });
 

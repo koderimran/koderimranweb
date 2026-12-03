@@ -1,22 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Sparkles, Wallet, ShieldCheck } from "lucide-react";
 import { SERVICES } from "@/lib/site";
+import { servicePage } from "@/lib/service-pages";
 import { Reveal } from "@/components/Reveal";
-
-const SERVICE_META: Record<string, { audience: string }> = {
-  "web-analytics-tracking": { audience: "E-commerce teams, lead-generation businesses and marketers who need trustworthy conversion data." },
-  "ads-management-optimization": { audience: "Businesses ready to reach high-intent customers, generate qualified leads or grow online sales." },
-  "shopify-design-tracking-ads": { audience: "Product brands and retailers launching a Shopify store or improving an existing shopping experience." },
-  "wordpress-design-tracking-ads": { audience: "Small businesses, service providers and online sellers who need a flexible WordPress or WooCommerce website." },
-};
-
 
 export function HomeServices() {
   return (
     <div className="mt-8 grid gap-5 lg:grid-cols-2">
       {SERVICES.map((service, index) => {
-        const meta = SERVICE_META[service.slug] ?? SERVICE_META["web-analytics-tracking"];
-        const detailHref = `/services#service-${service.slug}`;
         return (
           <Reveal key={service.slug} as="article" delay={index * 85} className={`home-service-card home-service-card--${index + 1} group relative isolate flex flex-col overflow-hidden rounded-[1.75rem] border bg-card`}>
             <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-8">
@@ -31,7 +22,7 @@ export function HomeServices() {
 
               <div className="service-audience mt-4 rounded-xl border px-4 py-3.5">
                 <p className="service-audience-label text-xs font-extrabold uppercase tracking-[0.15em]">Who it’s for</p>
-                <p className="mt-1.5 text-sm font-medium leading-relaxed text-foreground/85">{meta.audience}</p>
+                <p className="mt-1.5 text-sm font-medium leading-relaxed text-foreground/85">{servicePage(service.slug)?.bestFor}</p>
               </div>
 
               <div className="mt-6 space-y-2.5">
@@ -48,7 +39,7 @@ export function HomeServices() {
 
               {/* mt-auto pins the buttons to the bottom of the card; pt-6 keeps the usual gap above them. */}
               <div className="service-cta-row mt-auto pt-6">
-                <Link to={detailHref} className="btn btn-lg btn-ink">
+                <Link to="/services/$slug" params={{ slug: service.slug }} className="btn btn-lg btn-ink">
                   Explore service <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
                 </Link>
                 <Link to="/contact" className="btn btn-lg btn-outline">
