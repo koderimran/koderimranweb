@@ -3,7 +3,8 @@ import { SERVICES } from "@/lib/site";
 
 describe("Services", () => {
   it("uses the agreed names and URL slugs", () => {
-    // Each slug is a public anchor: /services#service-<slug> (home cards, footer, services page).
+    // Each slug is a public URL, /services/<slug> (home cards, footer, Services page), and still the anchor
+    // /services#service-<slug> of its panel on the Services page.
     expect(SERVICES.map((s) => [s.slug, s.title])).toEqual([
       ["web-analytics-tracking", "Web Analytics & Advanced Tracking"],
       ["ads-management-optimization", "Paid Ads Management & Optimization"],

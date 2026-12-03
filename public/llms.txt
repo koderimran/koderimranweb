@@ -7,7 +7,7 @@ Imran works remotely with clients in the United States, United Kingdom, Germany 
 ## Pages
 
 - [Home](https://koderimran.com/): who Imran is, the four services, selected work and answers to common questions.
-- [Services](https://koderimran.com/services): the four services in detail, with packages and how each project runs.
+- [Services](https://koderimran.com/services): the four services side by side, with packages and how each project runs. Each service also has its own page (see below).
 - [E-commerce Service Package](https://koderimran.com/ecommerce-service-package): website redesign, tracking implementation and Google Ads management for online stores, delivered together as one package.
 - [Portfolio](https://koderimran.com/portfolio): selected websites and e-commerce projects.
 - [About](https://koderimran.com/about): Imran's background, skills and working style.
@@ -15,10 +15,12 @@ Imran works remotely with clients in the United States, United Kingdom, Germany 
 
 ## Services
 
-- [Web Analytics & Advanced Tracking](https://koderimran.com/services#service-web-analytics-tracking): GA4, Google Tag Manager, e-commerce and lead conversion tracking, enhanced conversions, Meta Conversions API, Consent Mode and Looker Studio dashboards.
-- [Paid Ads Management & Optimization](https://koderimran.com/services#service-ads-management-optimization): Google Ads Search, Shopping and Performance Max campaigns, Merchant Center feeds and ongoing optimisation.
-- [Shopify Store Design, Tracking & Ads](https://koderimran.com/services#service-shopify-design-tracking-ads): Shopify store setup, theme customisation, conversion-focused pages and accurate tracking.
-- [WordPress Website Design, Tracking & Ads](https://koderimran.com/services#service-wordpress-design-tracking-ads): WordPress business websites and WooCommerce stores with analytics and conversion tracking.
+Each service has its own page with what is included, the process, packages, who it is for and answers to common questions. Every project is a scope-based quote that starts with a free 30-minute audit.
+
+- [Web Analytics & Advanced Tracking](https://koderimran.com/services/web-analytics-tracking): GA4, Google Tag Manager, e-commerce and lead conversion tracking, enhanced conversions, Meta Conversions API, Consent Mode and Looker Studio dashboards.
+- [Paid Ads Management & Optimization](https://koderimran.com/services/ads-management-optimization): Google Ads Search, Shopping and Performance Max campaigns, Merchant Center feeds and ongoing optimisation.
+- [Shopify Store Design, Tracking & Ads](https://koderimran.com/services/shopify-design-tracking-ads): Shopify store setup, theme customisation, conversion-focused pages and accurate tracking.
+- [WordPress Website Design, Tracking & Ads](https://koderimran.com/services/wordpress-design-tracking-ads): WordPress business websites and WooCommerce stores with analytics and conversion tracking.
 
 ## Profiles
 

@@ -1,4 +1,4 @@
-import { SITE, SERVICES, FAQS } from "@/lib/site";
+import { SITE, SERVICES, FAQS, type Service } from "@/lib/site";
 import { BUNDLE } from "@/lib/bundle";
 
 /**
@@ -24,6 +24,26 @@ export const PAGE_SEO = {
     title: "Services: GA4 Tracking, Ads, Shopify & WordPress | Koder Imran",
     description:
       "Four services from one specialist: GA4 and advanced tracking, paid ads management, Shopify store design, and WordPress or WooCommerce websites.",
+  },
+  "/services/web-analytics-tracking": {
+    title: "GA4 & GTM Conversion Tracking Setup | Koder Imran",
+    description:
+      "GA4, Google Tag Manager and conversion tracking set up properly: e-commerce and lead events, Google Ads and Meta tracking, Looker Studio reporting and QA.",
+  },
+  "/services/ads-management-optimization": {
+    title: "Google Ads Management & Optimization | Koder Imran",
+    description:
+      "Search, Shopping and Performance Max campaigns planned and optimised around your goals, with Merchant Center feeds and clean conversion tracking.",
+  },
+  "/services/shopify-design-tracking-ads": {
+    title: "Shopify Store Design, Tracking & Ads | Koder Imran",
+    description:
+      "Shopify store design and theme customisation with GA4 and e-commerce event tracking, pixel integrations and speed improvements from one specialist.",
+  },
+  "/services/wordpress-design-tracking-ads": {
+    title: "WordPress & WooCommerce Website Design | Koder Imran",
+    description:
+      "Professional WordPress websites and WooCommerce stores with GA4, Google Tag Manager and conversion tracking, technical SEO and speed improvements.",
   },
   "/ecommerce-service-package": {
     title: "E-commerce Service Package: Redesign, Tracking & Ads",
@@ -55,7 +75,12 @@ export const ID = {
   bundle: `${SITE.url}${BUNDLE.path}#service`,
 } as const;
 
-const serviceId = (slug: string) => `${SITE.url}/services#service-${slug}`;
+/** The page of one service: PAGE_SEO key, canonical URL and route (src/routes/services_.$slug.tsx). */
+export type ServicePath = Extract<PagePath, `/services/${string}`>;
+export const servicePath = (slug: string) => `/services/${slug}` as ServicePath;
+
+/** Stable @id of a service: its own page, so the offer catalog, the Services page and the page itself agree. */
+export const serviceId = (slug: string) => `${abs(servicePath(slug))}#service`;
 
 const SCHEMA = "https://schema.org";
 const OG_ALT = "Koder Imran: Google Ads, GA4 tracking, Shopify and WordPress specialist";
@@ -148,7 +173,7 @@ export function siteJsonLd() {
           itemListElement: [
             ...SERVICES.map((s) => ({
               "@type": "Offer",
-              itemOffered: { "@type": "Service", "@id": serviceId(s.slug), name: s.title, description: s.answer, url: serviceId(s.slug) },
+              itemOffered: { "@type": "Service", "@id": serviceId(s.slug), name: s.title, description: s.answer, url: abs(servicePath(s.slug)) },
             })),
             {
               "@type": "Offer",
@@ -202,20 +227,45 @@ export function faqPageJsonLd(items: readonly { q: string; a: string }[] = FAQS)
   };
 }
 
-/** One Service per entry of SERVICES, with the same @id as the offer catalog in the site-wide graph. */
+/** One Service per entry of SERVICES (the Services page), with the same @id as the offer catalog and the service pages. */
 export function servicesJsonLd() {
   return {
     "@context": SCHEMA,
     "@graph": SERVICES.map((s) => ({
       "@type": "Service",
       "@id": serviceId(s.slug),
-      url: serviceId(s.slug),
+      url: abs(servicePath(s.slug)),
       name: s.title,
       serviceType: s.title,
       description: s.answer,
       areaServed: "Worldwide",
       provider: { "@type": "ProfessionalService", "@id": ID.business, name: SITE.brand, url: abs("/") },
     })),
+  };
+}
+
+/**
+ * One Service on its own page: the same @id as in the offer catalog and on the Services page, plus what it
+ * includes (every deliverable is an offered Service). No price: every service is a scope-based quote.
+ */
+export function serviceJsonLd(service: Service) {
+  const path = servicePath(service.slug);
+  return {
+    "@context": SCHEMA,
+    "@type": "Service",
+    "@id": serviceId(service.slug),
+    url: abs(path),
+    name: service.title,
+    serviceType: service.title,
+    description: service.answer,
+    areaServed: "Worldwide",
+    mainEntityOfPage: { "@id": `${abs(path)}#webpage` },
+    provider: { "@type": "ProfessionalService", "@id": ID.business, name: SITE.brand, url: abs("/") },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${service.title}: what is included`,
+      itemListElement: service.deliverables.map((item) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: item } })),
+    },
   };
 }
 

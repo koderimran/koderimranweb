@@ -35,7 +35,8 @@ export function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: 
   );
 }
 
-const SERVICE_PACKAGES: Record<string, { name: string; summary: string; features: string[] }[]> = {
+/** The Basic / Standard / Premium packages of each service: the Services page and the service pages read this one table. */
+export const SERVICE_PACKAGES: Record<string, { name: string; summary: string; features: string[] }[]> = {
   "web-analytics-tracking": [
     { name: "Basic", summary: "Get the essential measurement foundations in place.", features: ["GA4 property setup or audit", "Google Tag Manager installation", "Core page-view and form events", "Basic conversion configuration", "Testing and handover notes"] },
     { name: "Standard", summary: "Measure the actions that matter across your customer journey.", features: ["Everything in Basic", "Lead or e-commerce event tracking", "Google Ads conversion tracking", "Cross-domain setup when required", "Tracking validation and QA"] },
@@ -129,6 +130,9 @@ function ServicePackagePanel({ service, index }: { service: (typeof SERVICES)[nu
           <p className="eyebrow mb-2">About the service</p>
           <h3 className="text-reveal text-2xl font-bold leading-tight md:max-w-2xl">{service.short}</h3>
           <p className="mt-4 leading-relaxed text-muted-foreground md:max-w-2xl">{service.answer}</p>
+          <Link to="/services/$slug" params={{ slug: service.slug }} className="link-arrow mt-5 inline-flex font-semibold text-foreground underline underline-offset-4">
+            Read the full service page <ArrowUpRight className="btn-arrow-up size-4" aria-hidden="true" />
+          </Link>
 
           <div className="mt-7 space-y-6">
             <div>
@@ -275,7 +279,7 @@ export function ServiceGrid({ detailed = false }: { detailed?: boolean }) {
             <ul className="mt-5 flex flex-wrap gap-2">
               {s.outcomes.map((outcome) => <li key={outcome} className="pill rounded-full px-3 py-1 text-xs font-semibold">{outcome}</li>)}
             </ul>
-            <Link to={`/services#service-${s.slug}`} className="link-arrow mt-6">Explore service <ArrowUpRight className="btn-arrow-up size-4" /></Link>
+            <Link to="/services/$slug" params={{ slug: s.slug }} className="link-arrow mt-6">Explore service <ArrowUpRight className="btn-arrow-up size-4" /></Link>
           </Reveal>
         );
       })}
@@ -404,7 +408,8 @@ export function Reviews() {
     </div>
   );
 }
-const SERVICE_PROCESSES: Record<string, { title: string; text: string }[]> = {
+/** The four steps of each service: the Services page and the service pages read this one table. */
+export const SERVICE_PROCESSES: Record<string, { title: string; text: string }[]> = {
   "web-analytics-tracking": [
     { title: "Measurement discovery", text: "We map your business goals, customer journey and the actions that matter across your website or store." },
     { title: "Tracking plan", text: "I define the GA4 events, conversion actions, parameters and platforms needed for reliable measurement." },

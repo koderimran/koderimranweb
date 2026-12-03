@@ -166,7 +166,7 @@ export function Footer() {
           <p className="eyebrow mb-3">Services</p>
           <ul className="space-y-2 text-muted-foreground">
             {SERVICES.map((service) => (
-              <li key={service.slug}><Link to={`/services#service-${service.slug}`}>{service.title}</Link></li>
+              <li key={service.slug}><Link to="/services/$slug" params={{ slug: service.slug }}>{service.title}</Link></li>
             ))}
             <li><Link to={BUNDLE.path}>{BUNDLE.name}</Link></li>
           </ul>
