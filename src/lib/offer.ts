@@ -12,15 +12,16 @@ export const OFFER = {
   eyebrow: "Special client offer",
   title: "Save 20% on the three services that",
   titleAccent: "grow your business.",
-  text: "Campaigns that bring in the right buyers, tracking you can trust and a website that turns visitors into customers. Choose the one your business needs most, or all three. Either way, 20% comes off your quote.",
+  /** One short line under the heading (shown from 1024px up, where the banner has room for it). */
+  text: "More buyers, trusted data, a site that converts. Pick one or all three for 20% off.",
   /** The three services the offer covers, in the order of the page. */
   services: [
-    { key: "ads", label: "Google Ads", text: "Campaigns built for qualified leads and profitable sales" },
-    { key: "analytics", label: "Analytics & Tracking", text: "Reliable GA4 and conversion data behind every decision" },
-    { key: "design", label: "Website Design", text: "Shopify and WordPress stores made for results" },
+    { key: "ads", label: "Google Ads" },
+    { key: "analytics", label: "Analytics" },
+    { key: "design", label: "Website Design" },
   ],
-  /** Short text on the ticket stub: "Save / 20% / OFF / on ...". */
-  stub: { label: "Save", unit: "OFF", caption: "on Ads, Analytics & Design" },
+  /** Text on the ticket stub: the small label above the percentage, the pill beside it and the line under it. */
+  stub: { unit: "OFF", caption: "on Ads, Analytics & Design" },
   cta: "Claim my 20% off",
   notes: ["Free 30-minute audit first", "Replies within 24 hours"],
   fineprint: "Applied to your scope-based quote. Mention this offer when you get in touch.",
