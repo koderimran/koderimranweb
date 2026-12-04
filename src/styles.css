@@ -355,25 +355,15 @@
   pointer-events: none;
 }
 
-/* Home "Complete solution" band (HomePackage.tsx): a full-width section that sits a step deeper than the page, so it
-   reads as its own section without a heavy background. Light theme: a soft sage tint over the page gradient with a
-   lime glow in the corner, still a light surface. Dark theme: the deep green of the closing call-to-action band. */
+/* Home "Complete solution" band (HomePackage.tsx): it has no colour of its own. It is transparent, so the page
+   gradient carries on through it from the Services section above, and (light theme only) it ramps into the flat
+   `--secondary` of the Selected work section below, so there is no edge on either side. The moving gradient is
+   <AmbientGlow variant="package" /> (see the ambient block). In the dark theme the Selected work section is
+   transparent too, so the band stays fully transparent. */
 .home-package-band {
-  --band-grid: oklch(0.30 0.03 150 / 0.055);
-  background:
-    radial-gradient(ellipse 62% 115% at 0% 0%, oklch(0.90 0.17 128 / 0.13), transparent 68%),
-    radial-gradient(ellipse 55% 100% at 100% 100%, oklch(0.82 0.07 185 / 0.12), transparent 72%),
-    linear-gradient(135deg, oklch(0.948 0.022 135), oklch(0.935 0.03 150));
-  border-block: 1px solid oklch(0.87 0.03 145);
+  background: linear-gradient(to bottom, transparent 0%, transparent 40%, var(--secondary) 100%);
 }
-:root.dark .home-package-band {
-  --band-grid: oklch(1 0 0 / 0.05);
-  background:
-    radial-gradient(ellipse 70% 110% at 0% 0%, oklch(0.9 0.17 128 / 0.16), transparent 68%),
-    radial-gradient(ellipse 60% 100% at 100% 100%, oklch(0.62 0.09 205 / 0.14), transparent 72%),
-    oklch(0.235 0.035 155);
-  border-block-color: oklch(0.34 0.025 155 / 0.45);
-}
+:root.dark .home-package-band { background: none; }
 .home-section-top-rule {
   border-top: var(--rule-width) solid var(--rule);
 }
@@ -2448,6 +2438,33 @@ button {
   width: 58%; height: 100%; right: -12%; top: auto; bottom: -20%;
   animation: amb-proof-b 44s ease-in-out infinite alternate;
 }
+/* Home package band: wider glows over the middle of the band; the layer fades out at the top and bottom so the band
+   blends into the sections around it. Slow, long loops (the band is a rest between two busy sections). */
+.ambient-glows--package {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 68%, transparent 100%);
+}
+/* The light surface needs a little more colour than the hero glows for the band to read as a gradient at all. */
+:root:not(.dark) .ambient-glows--package {
+  --amb-glow-1: oklch(0.85 0.115 140 / 0.62);
+  --amb-glow-2: oklch(0.87 0.085 200 / 0.55);
+  --amb-glow-lime: oklch(0.9 0.16 128 / 0.42);
+}
+.ambient-glows--package .ambient-glow-a {
+  width: 64%; height: 150%; left: -10%; top: -25%;
+  animation: amb-pkg-a 34s ease-in-out infinite alternate;
+}
+.ambient-glows--package .ambient-glow-b {
+  width: 58%; height: 150%; right: -10%; top: -20%;
+  animation: amb-pkg-b 40s ease-in-out infinite alternate;
+}
+.ambient-glows--package .ambient-glow-c {
+  width: 42%; height: 110%; left: 28%; top: -5%;
+  opacity: 0.7;
+  animation: amb-breathe 16s ease-in-out infinite alternate;
+}
+@keyframes amb-pkg-a { to { transform: translate(calc(90px * var(--amb-k)), calc(26px * var(--amb-k))); } }
+@keyframes amb-pkg-b { to { transform: translate(calc(-90px * var(--amb-k)), calc(-22px * var(--amb-k))); } }
 @keyframes amb-drift-a { to { transform: translate(calc(24px * var(--amb-k)), calc(16px * var(--amb-k))); } }
 @keyframes amb-drift-b { to { transform: translate(calc(-24px * var(--amb-k)), calc(-14px * var(--amb-k))); } }
 @keyframes amb-proof-a { to { transform: translate(calc(32px * var(--amb-k)), calc(-12px * var(--amb-k))); } }
@@ -2494,14 +2511,25 @@ button {
   18%, 100% { transform: translateX(37%) skewX(-24deg); }
 }
 
+/* The Reviews and package variants set their own animation with a more specific selector, so the phone and
+   reduced-motion limits name them too (and sit after them): without that, they kept moving on phones and with
+   "reduce motion" on. */
 @media (width < 768px) {
   .ambient-glow-a,
   .ambient-glow-b,
   .ambient-grid { animation: none; will-change: auto; }
+  .ambient-glows--proof .ambient-glow,
+  .ambient-glows--package .ambient-glow { animation: none; will-change: auto; }
+  /* The band is tall and narrow on phones: broad, flat washes instead of two round spots. */
+  .ambient-glows--package .ambient-glow-a { width: 140%; height: 62%; left: -30%; top: 6%; }
+  .ambient-glows--package .ambient-glow-b { width: 140%; height: 62%; right: -30%; top: auto; bottom: 4%; }
+  .ambient-glows--package .ambient-glow-c { width: 90%; height: 44%; left: 5%; top: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ambient-glow,
-  .ambient-grid { animation: none; will-change: auto; }
+  .ambient-grid,
+  .ambient-glows--proof .ambient-glow,
+  .ambient-glows--package .ambient-glow { animation: none; will-change: auto; }
   .cta-sweep { display: none; }
 }
 

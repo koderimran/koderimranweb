@@ -72,7 +72,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="home-section-divider home-services-section container-page py-20">
+      <section className="home-section-divider home-section-divider--no-bottom-rule home-services-section container-page py-20">
         <SectionIntro
           eyebrow="Services"
           title={<>Everything your online business <em className="accent-text font-serif font-medium italic">needs to grow.</em></>}
