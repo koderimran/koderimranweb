@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ID, faqPageJsonLd, pageHead, webPageJsonLd } from "@/lib/seo";
 import { SectionHead, SectionIntro, WorkGrid, Reviews, Process, Faq } from "@/components/Sections";
 import { HomeServices } from "@/components/HomeServices";
-import { HomeOffer } from "@/components/HomeOffer";
+import { HomePackage } from "@/components/HomePackage";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/SiteChrome";
 import { AmbientGlow, AmbientGrid } from "@/components/Ambient";
@@ -82,7 +82,7 @@ function Index() {
       </section>
 
       <section className="home-section-divider container-page py-14 md:py-16">
-        <HomeOffer />
+        <HomePackage />
       </section>
 
       <section className="home-section-divider bg-secondary/50">

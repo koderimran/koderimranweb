@@ -1,28 +1,32 @@
 /**
- * The client offer shown in the banner after the Services section on the home page (HomeOffer.tsx):
- * 20% off the quote for Google Ads, analytics and tracking, or website design.
+ * The client offer: a percentage off the quote when a client chooses the E-commerce Service Package (BUNDLE in
+ * bundle.ts). It is shown in two places that both read this file: the "Complete solution" section after the
+ * Services section on the home page (HomePackage.tsx) and the slim offer strip under the hero of the package
+ * page (src/routes/ecommerce-service-package.tsx).
  *
- * Everything the banner says lives here, so changing the offer (the percentage, the wording, ending it) is
- * a one-file edit. Keep it honest: no end date, countdown or "only N left" unless the owner really sets one,
- * and no price anywhere, because every service is a scope-based quote (the 20% comes off that quote).
- * The banner is not marked up as structured data: a discount is not something to claim to search engines.
+ * Changing the offer (the percentage, the wording, ending it) is a one-file edit. Keep it honest: no end date,
+ * countdown or "only N left" unless the owner really sets one, and no price anywhere, because every service is
+ * a scope-based quote (the percentage comes off that quote). The offer is not marked up as structured data: a
+ * discount is not something to claim to search engines, and BUNDLE itself states no discount.
  */
+const PERCENT = 20;
+
 export const OFFER = {
-  percent: 20,
-  eyebrow: "Special client offer",
-  title: "Save 20% on the three services that",
-  titleAccent: "grow your business.",
-  /** One short line under the heading (shown from 1024px up, where the banner has room for it). */
-  text: "More buyers, trusted data, a site that converts. Pick one or all three for 20% off.",
-  /** The three services the offer covers, in the order of the page. */
-  services: [
-    { key: "ads", label: "Google Ads" },
-    { key: "analytics", label: "Analytics" },
-    { key: "design", label: "Website Design" },
-  ],
-  /** Text on the ticket stub: the small label above the percentage, the pill beside it and the line under it. */
-  stub: { unit: "OFF", caption: "on Ads, Analytics & Design" },
-  cta: "Claim my 20% off",
-  notes: ["Free 30-minute audit first", "Replies within 24 hours"],
+  percent: PERCENT,
+  /** Small label on the offer pill and the strip. */
+  label: "Special client offer",
+  /** The offer in one sentence (the strip on the package page, the box on the home section). */
+  headline: `${PERCENT}% off your quote when you choose the package.`,
   fineprint: "Applied to your scope-based quote. Mention this offer when you get in touch.",
+  /** The home section: for visitors who did not find one service that covers everything their store needs. */
+  home: {
+    eyebrow: "Complete solution",
+    title: "Need the whole store sorted? Get everything in",
+    titleAccent: "one package.",
+    text: "Not sure which single service fits, or want one specialist for your whole e-commerce project? The E-commerce Service Package puts redesign, tracking and Google Ads in one plan, so your store, data and ads work together from day one.",
+    cta: "Explore the E-commerce Package",
+    /** The same button label on phones, where the full one would not fit on one line. */
+    ctaShort: "Explore the Package",
+    notes: ["Free 30-minute audit first", "Replies within 24 hours"],
+  },
 } as const;

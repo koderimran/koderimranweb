@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BarChart3, Check, Clock, Gauge, Globe, LayoutTemplate, MapPin, Megaphone, MousePointerClick, Rocket, Store, Target, Unplug, X } from "lucide-react";
+import { ArrowRight, BadgePercent, BarChart3, Check, Clock, Gauge, Globe, LayoutTemplate, MapPin, Megaphone, MousePointerClick, Rocket, Store, Target, Unplug, X } from "lucide-react";
 import { BUNDLE } from "@/lib/bundle";
+import { OFFER } from "@/lib/offer";
 import { SITE } from "@/lib/site";
 import { ID, bundleJsonLd, breadcrumbId, breadcrumbJsonLd, faqPageJsonLd, pageHead, webPageJsonLd } from "@/lib/seo";
 import { Faq, SectionHead, SectionIntro } from "@/components/Sections";
@@ -69,6 +70,19 @@ function EcommercePackage() {
             </ul>
           </div>
           <BundleHeroVisual />
+        </div>
+      </section>
+
+      {/* The client offer (OFFER, src/lib/offer.ts): the package is where it applies, as the home section says */}
+      <section className="rule-b bg-[oklch(0.90_0.17_128)] text-[oklch(0.20_0.035_255)]">
+        <div className="container-page flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:gap-4">
+          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[oklch(0.235_0.035_155)] px-3 py-1 text-xs font-extrabold text-[oklch(0.90_0.17_128)]">
+            <BadgePercent className="size-3.5" aria-hidden="true" />
+            {OFFER.label}
+          </span>
+          <p className="font-semibold leading-snug">
+            {OFFER.headline} <span className="font-medium text-[oklch(0.3_0.04_150)]">{OFFER.fineprint}</span>
+          </p>
         </div>
       </section>
 
