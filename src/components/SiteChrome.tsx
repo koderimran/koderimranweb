@@ -113,7 +113,9 @@ export function Header() {
 
 /**
  * The closing call-to-action band. The wording can be changed per page; the defaults are the site-wide text.
- * `lead` is the first line of the heading, `accent` the second (in lime), `button` the label.
+ * `lead` is the first line of the heading, `accent` the second (green serif italic), `button` the label.
+ * Its look is the `.cta-band` class in styles.css: a light sage card in the light theme (soft lime and teal glow,
+ * faint rings, a light bar that sweeps across), the deep green card in the dark theme.
  */
 export function CtaBand({
   lead = "Power Your Business Growth with",
@@ -126,21 +128,20 @@ export function CtaBand({
 } = {}) {
   return (
     <section className="container-page pt-12 pb-20">
-      <Reveal className="relative overflow-hidden rounded-3xl border border-[oklch(0.34_0.025_155/0.45)] bg-[oklch(0.235_0.035_155)] px-5 py-9 sm:px-8 sm:py-12 text-[oklch(0.96_0.008_95)] shadow-[0_24px_60px_-38px_oklch(0.18_0.025_155/0.55)] backdrop-blur-sm md:px-14 md:py-14">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_120%_at_0%_0%,oklch(0.9_0.17_128/0.16),transparent_68%),radial-gradient(ellipse_65%_100%_at_100%_100%,oklch(0.62_0.09_205/0.12),transparent_72%)]" />
+      <Reveal className="cta-band relative isolate overflow-hidden rounded-3xl px-5 py-9 sm:px-8 sm:py-12 md:px-14 md:py-14">
         <span className="cta-sweep" aria-hidden="true" />
         <div className="relative z-10 grid min-w-0 items-center gap-6 sm:gap-8 md:grid-cols-[1.5fr_1fr]">
           <div>
-            <h2 className="text-reveal w-full text-3xl font-bold md:text-5xl">
+            <h2 className="text-reveal w-full text-3xl font-bold md:text-4xl lg:text-5xl">
               <span className="block">{lead}</span>
-              <span className="text-[oklch(90%_0.17_128)]">{accent}</span>
+              <span className="cta-band-accent font-serif font-medium italic">{accent}</span>
             </h2>
-            <p className="text-reveal mt-4 text-[oklch(0.82_0.012_150)] md:max-w-xl">
-              <strong className="font-bold text-[oklch(0.98_0.006_95)]">Free 30-Minute Audit</strong> of your website, tracking or Google Ads account — with clear recommendations to help you move forward.
+            <p className="cta-band-text text-reveal mt-4 md:max-w-xl">
+              <strong className="cta-band-strong font-bold">Free 30-Minute Audit</strong> of your website, tracking or Google Ads account — with clear recommendations to help you move forward.
             </p>
           </div>
           <div className="flex flex-col gap-3 md:items-end">
-            <Link to="/contact" className="btn btn-lg btn-signal cta-band-button text-center">
+            <Link to="/contact" className="btn btn-lg btn-signal text-center">
               {button} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
             </Link>
           </div>
