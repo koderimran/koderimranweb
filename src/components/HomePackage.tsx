@@ -3,6 +3,7 @@ import { ArrowRight, BadgePercent, BarChart3, LayoutTemplate, Megaphone } from "
 import { BUNDLE } from "@/lib/bundle";
 import { OFFER } from "@/lib/offer";
 import { Reveal } from "@/components/Reveal";
+import { AmbientGlow } from "@/components/Ambient";
 
 const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megaphone } as const;
 
@@ -11,22 +12,21 @@ const PART_ICONS = { redesign: LayoutTemplate, tracking: BarChart3, ads: Megapho
  * services and did not find one that covers everything an e-commerce project needs: it points to the E-commerce
  * Service Package landing page (redesign + tracking + ads) with one primary button.
  *
- * It is a full-width section with the normal container (like the other home sections), one step deeper than the
- * page so it reads as its own section: in the light theme a soft sage tint over the page gradient (still a light
- * surface), in the dark theme the deep green of the closing call-to-action band (`.home-package-band` in
- * styles.css). Text, panel and borders use the theme tokens; only the lime pill is a fixed colour. The only offer
- * wording here is that pill; the full offer line lives on the package page.
+ * It is a full-width section with the normal container (like the other home sections) and no colour of its own, so
+ * it merges with its neighbours: transparent over the page gradient from the Services section above, and (light
+ * theme) ramping into the flat Selected work colour below (`.home-package-band` in styles.css). The slowly moving
+ * gradient is `<AmbientGlow variant="package" />`, the same system as the hero, faded out at the band's top and
+ * bottom edges; it stands still on phones and when reduced motion is on. Text, panel and borders use the theme tokens;
+ * only the lime pill is a fixed colour. The only offer wording here is that pill; the full offer line lives on the
+ * package page.
  * All wording comes from OFFER (src/lib/offer.ts) and BUNDLE (src/lib/bundle.ts).
  */
 export function HomePackage() {
   const { home } = OFFER;
 
   return (
-    <section aria-labelledby="home-package-title" className="home-package-band relative isolate overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(var(--band-grid)_1px,transparent_1px),linear-gradient(90deg,var(--band-grid)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_65%_90%_at_75%_50%,black,transparent_78%)]"
-        aria-hidden="true"
-      />
+    <section aria-labelledby="home-package-title" className="home-package-band ambient-host">
+      <AmbientGlow variant="package" />
 
       <div className="container-page grid items-center gap-8 py-12 md:gap-10 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:py-[4.5rem]">
         <Reveal className="min-w-0">

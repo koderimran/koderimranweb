@@ -37,17 +37,26 @@ describe("Package offer", () => {
     expect(component).toContain("to={BUNDLE.path}");
     // One primary button in the section.
     expect(component.match(/btn-signal/g)?.length).toBe(1);
-    // A full-bleed section with the normal container inside, one step deeper than the page (not a card).
+    // A full-bleed section with the normal container inside (not a card), moving gradient from the ambient system.
     expect(component).toMatch(/<section[^>]*home-package-band/);
     expect(component).toContain("container-page");
+    expect(component).toContain('<AmbientGlow variant="package" />');
     expect(component).not.toContain("rounded-[2rem]");
 
-    // Light theme: a light tint, not the deep green (that is for the dark theme only).
+    // It has no colour of its own: transparent over the page gradient, so it merges with the sections around it.
     const css = read("src/styles.css");
-    const light = css.slice(css.indexOf(".home-package-band {"), css.indexOf("}", css.indexOf(".home-package-band {")));
-    expect(light).toContain("oklch(0.9");
-    expect(light).not.toContain("oklch(0.235");
-    expect(css).toContain(":root.dark .home-package-band");
+    const start = css.indexOf(".home-package-band {");
+    const rule = css.slice(start, css.indexOf("}", start));
+    expect(rule).not.toContain("oklch(");
+    expect(rule).not.toContain("border");
+    expect(css).toContain(":root.dark .home-package-band { background: none; }");
+    // The Services section above gives up its bottom rule, so there is no line between it and the band.
+    expect(home).toMatch(/home-section-divider--no-bottom-rule home-services-section/);
+
+    // The ambient variant fades out at the band's top and bottom, and stands still on phones and with reduced motion.
+    expect(css).toMatch(/\.ambient-glows--package \{[^}]*mask-image: linear-gradient\(to bottom, transparent/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{[\s\S]*?\.ambient-glows--package \.ambient-glow \{ animation: none/);
+    expect(css).toMatch(/width < 768px\) \{[\s\S]*?\.ambient-glows--package \.ambient-glow \{ animation: none/);
   });
 
   it("does not repeat the offer box or the two notes in the home band", () => {
