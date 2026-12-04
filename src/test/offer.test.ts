@@ -37,10 +37,17 @@ describe("Package offer", () => {
     expect(component).toContain("to={BUNDLE.path}");
     // One primary button in the section.
     expect(component.match(/btn-signal/g)?.length).toBe(1);
-    // A full-bleed section on the deep green of the closing call-to-action band, with the normal container inside.
-    expect(component).toMatch(/<section[\s\S]*bg-\[oklch\(0\.235_0\.035_155\)\]/);
+    // A full-bleed section with the normal container inside, one step deeper than the page (not a card).
+    expect(component).toMatch(/<section[^>]*home-package-band/);
     expect(component).toContain("container-page");
-    expect(component).not.toMatch(/rounded-\[2rem\]|bg-card/);
+    expect(component).not.toContain("rounded-[2rem]");
+
+    // Light theme: a light tint, not the deep green (that is for the dark theme only).
+    const css = read("src/styles.css");
+    const light = css.slice(css.indexOf(".home-package-band {"), css.indexOf("}", css.indexOf(".home-package-band {")));
+    expect(light).toContain("oklch(0.9");
+    expect(light).not.toContain("oklch(0.235");
+    expect(css).toContain(":root.dark .home-package-band");
   });
 
   it("does not repeat the offer box or the two notes in the home band", () => {
