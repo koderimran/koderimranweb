@@ -81,9 +81,7 @@ function Index() {
         <HomeServices />
       </section>
 
-      <section className="home-section-divider container-page py-14 md:py-16">
-        <HomePackage />
-      </section>
+      <HomePackage />
 
       <section className="home-section-divider bg-secondary/50">
         <div className="container-page py-20">

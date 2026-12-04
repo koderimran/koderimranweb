@@ -21,7 +21,7 @@ describe("Package offer", () => {
     expect(JSON.stringify(OFFER)).not.toMatch(/[$€£৳]|hurry|last chance|\bends\b|expires|limited|only \d|countdown|today only/i);
   });
 
-  it("is a section after the Services section on the home page, before the work, and leads to the package page", () => {
+  it("is a full-width band after the Services section on the home page, before the work, and leads to the package page", () => {
     const home = read("src/routes/index.tsx");
     const services = home.indexOf("<HomeServices />");
     const section = home.indexOf("<HomePackage />");
@@ -30,11 +30,27 @@ describe("Package offer", () => {
     expect(services).toBeGreaterThan(-1);
     expect(section).toBeGreaterThan(services);
     expect(work).toBeGreaterThan(section);
+    // The component is the section itself (full width), not a card inside a boxed section.
+    expect(home).not.toMatch(/<section[^>]*container-page[^>]*>\s*<HomePackage \/>/);
 
     const component = read("src/components/HomePackage.tsx");
     expect(component).toContain("to={BUNDLE.path}");
     // One primary button in the section.
     expect(component.match(/btn-signal/g)?.length).toBe(1);
+    // A full-bleed section on the deep green of the closing call-to-action band, with the normal container inside.
+    expect(component).toMatch(/<section[\s\S]*bg-\[oklch\(0\.235_0\.035_155\)\]/);
+    expect(component).toContain("container-page");
+    expect(component).not.toMatch(/rounded-\[2rem\]|bg-card/);
+  });
+
+  it("does not repeat the offer box or the two notes in the home band", () => {
+    const component = read("src/components/HomePackage.tsx");
+
+    expect(component).not.toContain("OFFER.headline");
+    expect(component).not.toContain("OFFER.fineprint");
+    expect(component).not.toContain("OFFER.label");
+    expect(JSON.stringify(OFFER.home)).not.toMatch(/free 30|replies within|scope-based quote/i);
+    expect("notes" in OFFER.home).toBe(false);
   });
 
   it("replaced the old ticket banner: no HomeOffer component and no ticket styles are left", () => {
