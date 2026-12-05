@@ -17,24 +17,41 @@ describe("Footer", () => {
     expect(footer).toContain("SITE.socials");
   });
 
-  it("shows the brand name as a decorative watermark built from SITE.brand", () => {
-    expect(footer).toContain("SITE.brand.split");
-    expect(footer).toMatch(/className="footer-watermark"\s+aria-hidden="true"/);
-    expect(footer).toContain("wm-first");
-    expect(footer).toContain("wm-last");
+  it("opens with the brand name from SITE.brand, set as one full-width line", () => {
+    expect(footer).toContain("{SITE.brand}");
+    expect(footer).toMatch(/<p className="footer-brand">\s*<span>\{SITE\.brand\}<\/span>/);
+    // The name comes first, before the text, the links and the bottom bar.
+    expect(footer.indexOf("footer-brand")).toBeLessThan(footer.indexOf("SITE.role"));
+    expect(footer.indexOf("SITE.role")).toBeLessThan(footer.indexOf("SERVICES.map"));
+    expect(footer.indexOf("SERVICES.map")).toBeLessThan(footer.indexOf("All rights reserved"));
   });
 
-  it("sizes the watermark from its own width, so the name runs edge to edge at every width", () => {
-    const start = css.indexOf(".footer-watermark {");
+  it("has two link columns, Services and Contact, and no Pages column", () => {
+    expect(footer).toContain(">Services</p>");
+    expect(footer).toContain(">Contact</p>");
+    expect(footer).not.toContain(">Pages</p>");
+    expect(footer).not.toContain("FOOTER_PAGES");
+  });
+
+  it("sizes the name from its own width, so it runs edge to edge at every width", () => {
+    const start = css.indexOf(".footer-brand {");
     const block = css.slice(start, css.indexOf("}", start));
-    const text = css.slice(css.indexOf(".footer-watermark > span {"), css.indexOf(".footer-watermark > span > span {"));
+    const text = css.slice(css.indexOf(".footer-brand > span {"), css.indexOf("@keyframes footer-brand-flow"));
 
     expect(block).toContain("container-type: inline-size");
-    expect(block).toContain("pointer-events: none");
-    expect(text).toContain("100cqw / var(--wm-ratio)");
+    expect(text).toContain("100cqw / var(--fb-ratio)");
     // The optical size is pinned, so the width ratio does not change with the font size.
     expect(text).toContain("font-optical-sizing: none");
     expect(text).toContain('"opsz" 96');
+  });
+
+  it("moves the gradient slowly through the letters and stands still when reduced motion is on", () => {
+    const text = css.slice(css.indexOf(".footer-brand > span {"), css.indexOf("@keyframes footer-brand-flow"));
+    const reduce = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce) {\n  .footer-brand > span"));
+
+    expect(text).toContain("animation: footer-brand-flow");
+    expect(text).toContain("background-clip: text");
+    expect(reduce.slice(0, reduce.indexOf("}\n}"))).toContain("animation: none");
   });
 
   it("nudges only the plain footer links on hover, not the pills or the button", () => {
