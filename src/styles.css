@@ -929,10 +929,53 @@ footer a {
 }
 footer a:hover {
   color: var(--color-foreground);
+}
+/* Plain text links in the footer lists nudge 4px on hover; pills and buttons keep their own padding. */
+footer .footer-link:hover {
   padding-left: 4px;
 }
 
-
+/* Footer watermark (Footer in SiteChrome.tsx): the brand name as a decorative, full-width wordmark. Its box is a
+   size container, so the font size is a share of the box width (cqw) and the name runs edge to edge of the content
+   column at every width. --wm-ratio is the width of "Koder Imran" in em in Bricolage Grotesque 800 at -0.045em
+   (measured: the ink is 4.943em wide, the advance 4.968em), which leaves about 0.03em of air in all. The text is
+   pushed left by 0.0175em (measured in the browser; the first glyph has a 0.04em left bearing) so the ink sits level
+   on both edges. The optical size is pinned (opsz 96) so the ratio does not change with the font size. Each word
+   fades from a faint tint at the top to almost nothing at the bottom (the name in a neutral tint, the surname in
+   the brand green). line-height 0.8 keeps the ink uncropped (0.03em from the top, 0.057em from the bottom of the
+   box). If the brand name changes, measure the new ratio. Decorative only: aria-hidden, no pointer events. */
+.footer-watermark {
+  --wm-ratio: 4.975;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.footer-watermark > span {
+  display: block;
+  white-space: nowrap;
+  margin-left: -0.0175em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.045em;
+  line-height: 0.8;
+  font-size: 20vw;
+  font-size: calc(100cqw / var(--wm-ratio));
+}
+.footer-watermark > span > span {
+  display: inline-block;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.footer-watermark .wm-first {
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 15%, transparent), color-mix(in oklab, var(--foreground) 2%, transparent) 88%);
+}
+.footer-watermark .wm-last {
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--ring) 30%, transparent), color-mix(in oklab, var(--ring) 3%, transparent) 88%);
+}
 
 /* FAQ smooth open/close */
 @utility faq-item {
