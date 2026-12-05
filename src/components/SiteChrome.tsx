@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Sun, Moon, ArrowUpRight, ArrowRight } from "lucide-react";
+import { Menu, X, Sun, Moon, ArrowUpRight, ArrowRight, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE, SERVICES } from "@/lib/site";
 import { BUNDLE } from "@/lib/bundle";
 import { Reveal } from "@/components/Reveal";
+import { AmbientGlow } from "@/components/Ambient";
 import logo from "@/assets/koder-imran-brush.png.asset.json";
 import darkLogo from "@/assets/koder-imran-neon-brush.png.asset.json";
 import { useTheme } from "@/components/ThemeProvider";
@@ -152,46 +153,71 @@ export function CtaBand({
 }
 
 export function Footer() {
+  const [first = "", ...rest] = SITE.brand.split(" ");
+
   return (
-    <footer className="rule-t">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-12">
-        <div className="md:col-span-12 lg:col-span-5">
+    <footer className="ambient-host relative isolate overflow-hidden">
+      <AmbientGlow variant="package" />
+      <div className="container-page grid gap-12 pt-16 pb-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
           <p className="font-display text-xl font-bold">
             <span className="inline-flex h-12 items-center"><BrandLogo /></span>
           </p>
-          <p className="mt-3 text-sm text-muted-foreground lg:max-w-sm">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
             {SITE.name} — {SITE.role}. Helping e-commerce brands and service businesses grow with measurable results.
           </p>
-        </div>
-        <div className="text-sm md:col-span-6 lg:col-span-4">
-          <p className="eyebrow mb-3">Services</p>
-          <ul className="space-y-2 text-muted-foreground">
-            {SERVICES.map((service) => (
-              <li key={service.slug}><Link to="/services/$slug" params={{ slug: service.slug }}>{service.title}</Link></li>
-            ))}
-            <li><Link to={BUNDLE.path}>{BUNDLE.name}</Link></li>
-          </ul>
-        </div>
-        <div className="text-sm md:col-span-6 lg:col-span-3">
-          <p className="eyebrow mb-3">Contact</p>
-          <ul className="space-y-2 text-muted-foreground">
-            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li><a href={`tel:${SITE.phone}`}>{SITE.phone}</a></li>
-            <li>{SITE.location}</li>
-            <li className="flex flex-wrap gap-3 pt-2">
-              {SITE.socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer me" className="font-semibold text-foreground">
+          <ul className="mt-6 flex flex-wrap gap-1.5">
+            {SITE.socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  className="inline-flex items-center rounded-full border bg-card/70 px-3 py-1.5 text-[0.8125rem] font-semibold text-foreground hover:bg-accent"
+                >
                   {s.label}
                 </a>
-              ))}
-            </li>
+              </li>
+            ))}
           </ul>
         </div>
+        <nav aria-label="Footer" className="grid gap-8 text-sm sm:grid-cols-2 lg:col-span-8 lg:pl-10">
+          <div>
+            <p className="eyebrow mb-4">Services</p>
+            <ul className="space-y-3 text-muted-foreground">
+              {SERVICES.map((service) => (
+                <li key={service.slug}><Link to="/services/$slug" params={{ slug: service.slug }} className="footer-link">{service.title}</Link></li>
+              ))}
+              <li><Link to={BUNDLE.path} className="footer-link font-semibold text-foreground">{BUNDLE.name}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="eyebrow mb-4">Contact</p>
+            <ul className="space-y-3 text-muted-foreground">
+              <li><a href={`mailto:${SITE.email}`} className="footer-link">{SITE.email}</a></li>
+              <li><a href={`tel:${SITE.phone}`} className="footer-link">{SITE.phone}</a></li>
+              <li>{SITE.location}</li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <div className="rule-t">
-        <p className="container-page py-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {SITE.name}. All rights reserved.
-        </p>
+
+      <div className="container-page">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t py-5 text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+            className="inline-flex items-center gap-1.5 font-semibold text-foreground"
+          >
+            Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="footer-watermark" aria-hidden="true">
+          <span>
+            <span className="wm-first">{first}</span> <span className="wm-last">{rest.join(" ")}</span>
+          </span>
+        </div>
       </div>
     </footer>
   );
