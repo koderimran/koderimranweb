@@ -181,39 +181,48 @@ export function Footer() {
             ))}
           </ul>
         </div>
+      </div>
 
-        <nav
-          aria-label="Footer"
-          className="mx-auto mt-12 grid max-w-3xl gap-10 border-t pt-10 text-sm sm:grid-cols-[1.35fr_1fr] md:mt-14"
-        >
-          <div>
-            <p className="eyebrow mb-4">Services</p>
-            <ul className="space-y-3 text-muted-foreground">
-              {SERVICES.map((service) => (
-                <li key={service.slug}><Link to="/services/$slug" params={{ slug: service.slug }} className="footer-link">{service.title}</Link></li>
-              ))}
-              <li><Link to={BUNDLE.path} className="footer-link font-semibold text-foreground">{BUNDLE.name}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="eyebrow mb-4">Contact</p>
-            <ul className="space-y-3 text-muted-foreground">
-              <li><a href={`mailto:${SITE.email}`} className="footer-link">{SITE.email}</a></li>
-              <li><a href={`tel:${SITE.phone}`} className="footer-link">{SITE.phone}</a></li>
-              <li>{SITE.location}</li>
-            </ul>
-          </div>
-        </nav>
-
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t py-5 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-            className="inline-flex items-center gap-1.5 font-semibold text-foreground"
+      {/* The hairlines run the full width of the footer; their content sits in the normal container. */}
+      <div className="mt-12 border-t md:mt-14">
+        <div className="container-page">
+          <nav
+            aria-label="Footer"
+            className="mx-auto grid max-w-3xl gap-10 pb-12 pt-10 text-sm sm:grid-cols-[1.35fr_1fr]"
           >
-            Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
-          </button>
+            <div>
+              <p className="eyebrow mb-4">Services</p>
+              <ul className="space-y-3 text-muted-foreground">
+                {SERVICES.map((service) => (
+                  <li key={service.slug}><Link to="/services/$slug" params={{ slug: service.slug }} className="footer-link">{service.title}</Link></li>
+                ))}
+                <li><Link to={BUNDLE.path} className="footer-link font-semibold text-foreground">{BUNDLE.name}</Link></li>
+              </ul>
+            </div>
+            <div>
+              <p className="eyebrow mb-4">Contact</p>
+              <ul className="space-y-3 text-muted-foreground">
+                <li><a href={`mailto:${SITE.email}`} className="footer-link">{SITE.email}</a></li>
+                <li><a href={`tel:${SITE.phone}`} className="footer-link">{SITE.phone}</a></li>
+                <li>{SITE.location}</li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <div className="border-t">
+        <div className="container-page">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-muted-foreground">
+            <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+              className="inline-flex items-center gap-1.5 font-semibold text-foreground"
+            >
+              Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

@@ -33,6 +33,12 @@ describe("Footer", () => {
     expect(footer).not.toContain("FOOTER_PAGES");
   });
 
+  it("draws both hairlines (above the link columns and above the copyright line) across the full width, not inside the container", () => {
+    expect(footer.match(/<div className="[^"]*\bborder-t\b[^"]*">\s*<div className="container-page">/g)?.length).toBe(2);
+    // No hairline is set on an element that is itself inside the narrow container.
+    expect(footer).not.toMatch(/(nav|<div className="[^"]*max-w-[^"]*)[^>]*border-t/);
+  });
+
   it("sizes the name from its own width, so it runs edge to edge at every width", () => {
     const start = css.indexOf(".footer-brand {");
     const block = css.slice(start, css.indexOf("}", start));
