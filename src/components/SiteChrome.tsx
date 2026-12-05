@@ -152,8 +152,6 @@ export function CtaBand({
   );
 }
 
-const FOOTER_PAGES = [{ to: "/", label: "Home" }, ...NAV] as const;
-
 export function Footer() {
   const [first = "", ...rest] = SITE.brand.split(" ");
 
@@ -183,7 +181,7 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 lg:col-span-8 lg:pl-10">
+        <nav aria-label="Footer" className="grid gap-8 text-sm sm:grid-cols-2 lg:col-span-8 lg:pl-10">
           <div>
             <p className="eyebrow mb-4">Services</p>
             <ul className="space-y-3 text-muted-foreground">
@@ -194,14 +192,6 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow mb-4">Pages</p>
-            <ul className="space-y-3 text-muted-foreground">
-              {FOOTER_PAGES.map((page) => (
-                <li key={page.to}><Link to={page.to} className="footer-link">{page.label}</Link></li>
-              ))}
-            </ul>
-          </div>
-          <div className="col-span-2 sm:col-span-1">
             <p className="eyebrow mb-4">Contact</p>
             <ul className="space-y-3 text-muted-foreground">
               <li><a href={`mailto:${SITE.email}`} className="footer-link">{SITE.email}</a></li>
