@@ -153,20 +153,20 @@ export function CtaBand({
 }
 
 export function Footer() {
-  const [first = "", ...rest] = SITE.brand.split(" ");
-
   return (
     <footer className="ambient-host relative isolate overflow-hidden">
       <AmbientGlow variant="package" />
-      <div className="container-page grid gap-12 pt-16 pb-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="font-display text-xl font-bold">
-            <span className="inline-flex h-12 items-center"><BrandLogo /></span>
-          </p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+
+      <div className="container-page pt-14 md:pt-16">
+        <p className="footer-brand">
+          <span>{SITE.brand}</span>
+        </p>
+
+        <div className="mx-auto mt-8 max-w-xl text-center md:mt-10">
+          <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
             {SITE.name} — {SITE.role}. Helping e-commerce brands and service businesses grow with measurable results.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-1.5">
+          <ul className="mt-6 flex flex-wrap justify-center gap-1.5">
             {SITE.socials.map((s) => (
               <li key={s.label}>
                 <a
@@ -181,7 +181,11 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <nav aria-label="Footer" className="grid gap-8 text-sm sm:grid-cols-2 lg:col-span-8 lg:pl-10">
+
+        <nav
+          aria-label="Footer"
+          className="mx-auto mt-12 grid max-w-3xl gap-10 border-t pt-10 text-sm sm:grid-cols-[1.35fr_1fr] md:mt-14"
+        >
           <div>
             <p className="eyebrow mb-4">Services</p>
             <ul className="space-y-3 text-muted-foreground">
@@ -200,10 +204,8 @@ export function Footer() {
             </ul>
           </div>
         </nav>
-      </div>
 
-      <div className="container-page">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t py-5 text-xs text-muted-foreground">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t py-5 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
           <button
             type="button"
@@ -212,11 +214,6 @@ export function Footer() {
           >
             Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
           </button>
-        </div>
-        <div className="footer-watermark" aria-hidden="true">
-          <span>
-            <span className="wm-first">{first}</span> <span className="wm-last">{rest.join(" ")}</span>
-          </span>
         </div>
       </div>
     </footer>
